@@ -7,7 +7,11 @@ let main =
     { dvec = cmake 0; cvec = cmake 0; zinvec = zmake 0; zoutvec = cmake 0; 
       cindex = 0; zindex = 0; cend = 0; zend = 0; cmax = 0; zmax = 0; 
       major = false; horizon = 0.0 } in 
+<<<<<<<< HEAD:verification_examples/simplesys_discrete/parametric/pd_param/main.ml
   let Node { alloc = alloc; step = hstep; reset = reset } = Pd_param.main cstate in 
+========
+  let Node { alloc = alloc; step = hstep; reset = reset } = Takeoff.main cstate in 
+>>>>>>>> origin/hybrid:verification_examples/old_examples/takeoff/main.ml
   let step mem cvec dvec zin t = 
     cstate.major <- true; cstate.cvec <- cvec; cstate.dvec <- dvec; 
     cstate.cindex <- 0; cstate.zindex <- 0; cstate.horizon <- infinity;  
