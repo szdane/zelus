@@ -1,0 +1,142 @@
+(* Auto brake example *)
+
+(* let mass : {r:float | globally (r = 1000.)} = 1000.
+let friction_coefficient : {r:float | globally (r = 50.)} = 50.
+let drag_coefficient : {r:float | globally (r = 0.3)} = 0.3
+let slope : {r:float | globally (-500. <= r && r <= 500.)} = 0.
+let d_security_distance : {r:float | globally (r = 1.)} = 1.
+let initial_speed : {r:float | globally (r = 66.)} = 66.
+
+let rec_speed : {r:float | globally (r = 70.)} = 70.
+
+let initial_acceleration : {r:float | globally (r = -2. || r = 2.)} = if rec_speed >= initial_speed then 2. else -2.
+
+
+
+let inv_mass : {r:float | globally (r = 1. /. mass)} = 1. /. mass
+let k : {r:float | globally (r = 0.5)} = 0.5
+
+let hybrid exec () : {r:float | globally (true)} =
+  let rec der ((position, speed) : {(p:float) * (s:float) | globally (true)}) =
+    (speed, ((mass *. k *. (rec_speed -. speed) +. friction_coefficient *. speed +. drag_coefficient *. speed *. speed +. slope) -. (friction_coefficient *. speed +. drag_coefficient *. speed *. speed +. slope)) *. inv_mass)
+    init ((0., initial_speed) : {(p:float) * (s:float) | true})
+in speed *)
+
+
+
+
+
+(* distance to brake is speed ** 2 / (2 * |brake|) = k * (speed − lead_speed) ** 2 *)
+let brake : {r:float | globally(r = -4.)} = -4.
+let k_brake : {r:float | globally (r = 0.125)} = 0.125
+let initial_distance : {r:float | globally (r = 41.875)} = 41.875
+let initial_speed : {r:float | globally (r = 20.)} = 20.
+let max_speed : {r:float | globally (r = 35.)} = 35.
+let margin : {r:float | globally (r = 1.)} = 1.
+let security_distance : {r:float | globally (r = 20.)} = 20.
+
+
+
+(* Slower car in front *)
+(* let lead_speed : {r:float | globally (r = 5.)} = 5.
+let hybrid exec ()  =
+  let rec der ((distance, speed, acceleration) : {(d:float) * (s:float) * (a:float) | globally (security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed))}) = (lead_speed -. speed, acceleration, 0.)
+    init ((initial_distance, initial_speed, 2.) : {(d:float) * (s:float) * (a:float) | true})
+    reset up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+      ((last distance, last speed, brake) : {(d:float) * (s:float) * (a:float) | a = brake && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+      | up (-. speed +. lead_speed) ->
+      ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | a = 0. && s = lead_speed && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+in distance, speed, acceleration *)
+
+
+
+(* Slower than car in front *)
+(* let lead_speed : {r:float | globally (r = 25.)} = 25.
+let hybrid exec () =
+  let rec der ((distance, speed, acceleration) : {(d:float) * (s:float) * (a:float) | globally (security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed))}) = (lead_speed -. speed, acceleration, 0.)
+  init ((initial_distance, initial_speed, 4.) : {(d:float) * (s:float) * (a:float) | true})
+  reset up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+    ((last distance, last speed, brake) : {(d:float) * (s:float) * (a:float) | a = brake && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+    | up (-. speed +. lead_speed) ->
+    ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | a = 0. && s = lead_speed && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+in distance, speed, acceleration, acceleration *)
+
+
+
+
+
+(* With max_speed not working, conflict with the guard to brake *)
+let lead_speed : {r:float | globally (r = 25.)} = 25.
+let hybrid exec () =
+  let rec der ((distance, speed, acceleration) : {(d:float) * (s:float) * (a:float) | true}) = (lead_speed -. speed, (acceleration), 0.)
+   init ((initial_distance, initial_speed, 4.) : {(d:float) * (s:float) * (a:float) | true})
+  reset
+  | up(speed -. max_speed) ->
+  ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | true})
+   | up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+  ((last distance, last speed, brake) : {(d:float) * (s:float) * (a:float) | true})
+  | up (-. speed +. lead_speed) ->
+      ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | true})
+  
+in distance-.security_distance, speed, acceleration, acceleration
+
+
+
+
+
+(* let lead_speed : {r:float | globally (r = 25.)} = 25.
+let hybrid exec ()  =
+  let rec der ((distance, speed, acceleration) : {(d:float) * (s:float) * (a:float) | globally (true)}) = (lead_speed -. speed, acceleration, 0.)
+    init ((initial_distance, initial_speed, 4.) : {(d:float) * (s:float) * (a:float) | true})
+    reset up (speed -. max_speed) ->
+      ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | true})
+      | up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+      ((last distance, last speed, brake) : {(d:float) * (s:float) * (a:float) | true})
+      | up (-. speed +. lead_speed) ->
+      ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | true})
+in distance, (-. security_distance +. distance -. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed)), acceleration *)
+
+
+
+
+
+
+
+
+
+
+
+
+
+(* Test without lead_speed *)
+
+(* let lead_speed : {r:float | globally (r = 25.)} = 25. *)
+(* let hybrid exec ()  =
+  let rec der ((distance, speed, acceleration, lead_speed) : {(d:float) * (s:float) * (a:float) * (l:float) | globally (security_distance <= d -. k_brake *. (s -. l) *. (s -. l))}) = (lead_speed -. speed, acceleration, 0., 0.)
+    init ((initial_distance, initial_speed, 4., 25.) : {(d:float) * (s:float) * (a:float) * (l:float) | true})
+    reset up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+      ((last distance, last speed, brake, 25.) : {(d:float) * (s:float) * (a:float) * (l:float) | a = brake && security_distance <= d -. k_brake *. (s -. l) *. (s -. l)})
+      | up (-. speed +. lead_speed) ->
+      ((last distance, last speed, 0., 25.) : {(d:float) * (s:float) * (a:float) * (l:float) | a = 0. && s = l && security_distance <= d -. k_brake *. (s -. l) *. (s -. l)})
+in distance, speed, acceleration *)
+
+(* let hybrid exec ()  =
+  let rec der ((distance, speed, acceleration, lead_speed) : {(d:float) * (s:float) * (a:float) * (l:float) | globally (true)}) = (lead_speed -. speed, acceleration, 0., 0.)
+    init ((initial_distance, initial_speed, 4., 25.) : {(d:float) * (s:float) * (a:float) * (l:float) | true})
+    reset up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+      ((last distance, last speed, brake, 25.) : {(d:float) * (s:float) * (a:float) * (l:float) | a = brake})
+      | up (-. speed +. lead_speed) ->
+      ((last distance, last speed, 0., 25.) : {(d:float) * (s:float) * (a:float) * (l:float) | a = 0. && s = l})
+in distance, speed, acceleration, lead_speed *)
+
+let hybrid main () =
+  let rec trigger = (period (0.01))
+ and distance, speed, acceleration, lead_speed = exec ()
+ in present trigger -> (print_float distance;
+ print_string ",";
+ print_float speed;
+ print_string ",";
+ print_float acceleration;
+ print_string ",";
+ print_float lead_speed;
+ print_newline ()) else ()
