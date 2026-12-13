@@ -35,7 +35,7 @@ let run directory =
   List.iter (fun (category, path) ->
     Array.to_list (Sys.readdir path)
     |> List.filter (fun name -> Filename.check_suffix name ".zls" &&
-        (category <> "paper_examples" || List.mem name ["bouncing_ball.zls"; "cruise_control.zls"]))
+        (category <> "paper_examples" || List.mem name ["bouncing_ball.zls"; "cruise_control.zls"; "p.zls"]))
     |> List.sort String.compare
     |> List.iter (fun filename ->
       let source = read (Filename.concat path filename) in

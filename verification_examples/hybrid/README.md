@@ -14,8 +14,9 @@ let hybrid sawtooth () = x where
 For each segment the verifier checks:
 
 1. The entry value satisfies both safety and its supplied invariant.
-2. The active-guard domain implies the dL derivative of that invariant, after
-   substituting the ODE's right-hand side for the state's derivative. Top-level
+2. The active-guard domain implies a differential-induction or Darboux
+   preservation premise, after substituting the ODE's right-hand side for the
+   state's derivative. Top-level
    conjunctions are checked left to right as differential cuts: a conjunct's
    flow-state fact becomes available only after its own preservation succeeds.
 3. The invariant and the active-guard domain imply safety.
@@ -26,6 +27,40 @@ The pre-reset state, segment entry and arbitrary continuous state are distinct
 solver variables. Only verified safety is exported to the enclosing body (T3).
 Neither safety nor the proposed invariant at the continuous state is assumed
 while proving the differential premise.
+
+Darboux equality and inequality rules support invariants whose values can
+approach zero without crossing it. For a polynomial `h` and polynomial
+cofactor `g`, the flow premises are:
+
+- `h = 0`: prove `Lie(h) = g * h`.
+- `h >= 0` or `h > 0`: prove `Lie(h) >= g * h`.
+
+Comparisons between two expressions are normalized by subtraction; upper
+bounds and negations are handled by reversing the sign. Strict comparisons
+also use a non-strict flow premise, with strictness established at entry.
+These are the rules of [Platzer and Tan, Lemma 3.2](https://lfcps.org/pub/diffaxiomatic.pdf).
+
+Supply cofactor hints using products in the segment invariant, for example:
+
+```ocaml
+let hybrid exponential () = x where
+  rec der (x : {v:float | globally (v >= 0.0)}) = x
+    init (0.0 : {v:float | globally (0.0 <= v && v *. 1.0 >= 0.0)})
+```
+
+Here `h = v` and the product suggests `g = 1.0`, so the first flow check is
+`v >= 1.0 * v`. Products are matched by their factors, including reordered
+and nested multiplication; both signs of the remaining polynomial are tried.
+This is a syntactic search, without polynomial division or general cofactor
+synthesis. Ordinary differential induction remains available when no hint
+succeeds. Equality uses the same product syntax, such as
+`v = 0.0 && v *. 1.0 = 0.0`.
+
+Every conjunct, including a product used as a hint, remains an ordinary
+predicate: it must hold at entry and have its own preservation proof. A later
+conjunct may suggest a cofactor before it is proved, but its truth is never
+assumed. Each cofactor is checked over the whole flow domain with only earlier
+proved cuts. Entry, reset, and safety-bridge obligations are unchanged.
 
 For a coupled vector field, annotate the tuple of continuous variables with a
 labeled-tuple refinement. The initializer and every reset carry a refinement
