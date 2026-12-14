@@ -43,12 +43,12 @@ let () =
     (derive mappings (parse "x <= 1.0"));
   expect "interval" "((0.0 <= dx) && (dx <= 0.0))"
     (derive mappings (parse "0.0 <= x && x <= 1.0"));
-  expect "strict inequality" "(dx < 0.0)"
+  expect "strict inequality" "(dx <= 0.0)"
     (derive mappings (parse "x < 1.0"));
-  expect "negated inequality" "(dx > 0.0)"
+  expect "negated inequality" "(dx >= 0.0)"
     (derive mappings (parse "not (x <= 1.0)"));
   expect "disjunction requires both derivative obligations"
-    "((dx < 0.0) && (dy > 0.0))"
+    "((dx <= 0.0) && (dy >= 0.0))"
     (derive mappings (parse "x < 1.0 || y > 2.0"));
   expect "constant parameter" "(dx <= 0.0)"
     (derive ["x", dx; "limit", real 0.0] (parse "x <= limit"));
@@ -56,6 +56,20 @@ let () =
     (derive ["x", mk_var "y"; "y", binary "-." (real 0.0) (mk_var "x")]
        (parse "x <= 1.0"));
   expect "Boolean constant" "true" (derive [] mk_true);
+  let darboux cofactor expression = Liquidrefinement.differentiate_predicate
+    ~cofactor ~derivatives:[Name "x", dx; Name "y", dy] (parse expression) in
+  expect "Darboux equality" "(dx = (y * x))"
+    (darboux (mk_var "y") "x = 0.0");
+  expect "Darboux inequality" "(dx >= (y * x))"
+    (darboux (mk_var "y") "0.0 <= x");
+  expect "strict Darboux inequality" "(dx >= (y * x))"
+    (darboux (mk_var "y") "x > 0.0");
+  expect "Darboux upper bound" "((0.0 - dx) >= (y * (1.0 - x)))"
+    (darboux (mk_var "y") "x < 1.0");
+  expect "negated Darboux comparison" "((0.0 - dx) >= (y * (0.0 - x)))"
+    (darboux (mk_var "y") "not (x > 0.0)");
+  expect "Darboux nonzero equality" "((dx - dy) = (x - y))"
+    (darboux (real 1.0) "x = y");
   expect "parenthesized predicate" "(dx <= 0.0)"
     (derive mappings (mk_paren (parse "x <= 1.0")));
   expect "negative and subtractive terms" "((0.0 - dx) <= (dy - dx))"

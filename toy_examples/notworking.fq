@@ -1,0 +1,29 @@
+// UNSAFE liquid-refinement query
+// module : Pid_param
+// check  : alias:energyk1v2p1vf2
+// replay : fixpoint '/home/ndjama/zelus/verification_examples/simplesys_discrete/parametric/pid_param/liquid_failures/Pid_param_001_alias_energyk1v2p1vf2.fq'
+
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 130 alpha : {v:real | (v = (( ((kp * kp)) - ki) / kp))}
+bind 131 derivativek : {v:real | true}
+bind 132 dt : {v:real | (v = 0.1)}
+bind 133 energyk1v2p1 : {v:real | (v = (alpha *  ((errork1dev * errork1dev))))}
+bind 134 energyk1v2p1v2 : {v:real | ((v = energyk1v2p1) && (v = (alpha *  ((errork1dev * errork1dev)))))}
+bind 135 energyk1v2p1v3 : {v:real | ((v = energyk1v2p1) && (v = ((alpha * ((((1.0 - (kp * dt)) * errork) - ((ki * dt) * integralk)) + ((kd * dt) * derivativek))) * errork1dev)))}
+bind 136 energyk1v2p1v4 : {v:real | ((v = energyk1v2p1) && (v = ((alpha * ((((1.0 - (kp * dt)) * errork) - ((ki * dt) * integralk)) + ((kd * dt) * derivativek))) * ((((1.0 - (kp * dt)) * errork) - ((ki * dt) * integralk)) + ((kd * dt) * derivativek)))))}
+bind 137 errork : {v:real | true}
+bind 138 errork1dev : {v:real | (v = ((((1.0 - (kp * dt)) * errork) - ((ki * dt) * integralk)) + ((kd * dt) * derivativek)))}
+bind 139 integralk : {v:real | true}
+bind 140 kd : {v:real | (v = 0.5)}
+bind 141 ki : {v:real | (v = 1.0)}
+bind 142 kp : {v:real | (v = 2.0)}
+bind 143 r : {v:real | (v = 1.0)}
+
+constraint:
+  env [0;1;2;3;130;131;132;133;134;135;136;137;138;139;140;141;142;143]
+  lhs {v:real | ((v = energyk1v2p1) && (v = ((alpha * ((((1.0 - (kp * dt)) * errork) - ((ki * dt) * integralk)) + ((kd * dt) * derivativek))) * ((((1.0 - (kp * dt)) * errork) - ((ki * dt) * integralk)) + ((kd * dt) * derivativek)))))}
+  rhs {v:real | ((v = energyk1v2p1) && (v = ((((((((( ((kp * kp)) - ki) / kp) *  (((1.0 - (kp * dt)) * (1.0 - (kp * dt))))) *  ((errork * errork))) + ((((( ((kp * kp)) - ki) / kp) *  ((ki * ki))) *  ((dt * dt))) *  ((integralk * integralk)))) + ((((( ((kp * kp)) - ki) / kp) *  ((kd * kd))) *  ((dt * dt))) *  ((derivativek * derivativek)))) - ((((((2.0 * (( ((kp * kp)) - ki) / kp)) * ki) * dt) * (1.0 - (kp * dt))) * errork) * integralk)) + ((((((2.0 * (( ((kp * kp)) - ki) / kp)) * kd) * dt) * (1.0 - (kp * dt))) * errork) * derivativek)) - ((((((2.0 * (( ((kp * kp)) - ki) / kp)) * ki) * kd) *  ((dt * dt))) * integralk) * derivativek))))}
+  id 5 tag []

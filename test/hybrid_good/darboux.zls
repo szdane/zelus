@@ -1,0 +1,39 @@
+(* Products supply cofactor hints; every conjunct retains its usual meaning. *)
+let hybrid equality () : {r:float | r = 0.0} = x where
+  rec der (x : {v:float | v = 0.0}) = x
+    init (0.0 : {v:float | v = 0.0 && v *. 1.0 = 0.0})
+
+(* The inequality is genuine: L(v) = v+1 >= 1*v, rather than equal. *)
+let hybrid inequality () : {r:float | r >= 0.0} = x where
+  rec der (x : {v:float | v >= 0.0}) = x +. 1.0
+    init (0.0 : {v:float | 0.0 <= v && 1.0 *. v >= 0.0})
+
+let hybrid strict_decay () : {r:float | r > 0.0} = x where
+  rec der (x : {v:float | v > 0.0}) = -. x
+    init (1.0 : {v:float | v > 0.0 && v *. (-1.0) < 0.0})
+
+let hybrid nonconstant_cofactor () : {r:float | r > 0.0} = x where
+  rec der (x : {v:float | v > 0.0}) = x *. x
+    init (1.0 : {v:float | v > 0.0 && v *. v > 0.0})
+
+let hybrid reversed_order () : {r:float | r = 0.0} = x where
+  rec der (x : {v:float | v = 0.0}) = x
+    init (0.0 : {v:float | 1.0 *. v = 0.0 && v = 0.0})
+
+let hybrid negative_state () : {r:float | r < 0.0} = x where
+  rec der (x : {v:float | v < 0.0}) = -. x
+    init ((-1.0) : {v:float | v < 0.0 && (-1.0) *. v > 0.0})
+
+let hybrid upper_bound () : {r:float | r < 1.0} = x where
+  rec der (x : {v:float | v < 1.0}) = 1.0 -. x
+    init (0.0 : {v:float | v < 1.0 && (v -. 1.0) *. (-1.0) > 0.0})
+
+let hybrid vector_equality () = (x, y) where
+  rec der ((x, y) : {(p:float) * (q:float) | p = q}) = (y *. (x -. y), 0.0)
+    init ((1.0, 1.0) : {(p:float) * (q:float) |
+      p = q && (p -. q) *. q = 0.0})
+
+let hybrid nested_product () = (x, y) where
+  rec der ((x, y) : {(p:float) * (q:float) | p *. q = 0.0}) = (x, y)
+    init ((0.0, 1.0) : {(p:float) * (q:float) |
+      p *. q = 0.0 && p *. (q *. 2.0) = 0.0})

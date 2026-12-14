@@ -47,15 +47,23 @@ exception Predicate_derivative_error of Zlocation.location * string
    zero; an absent variable is an error, rather than an implicit constant.
 
    This is the differential-induction derivative, not differentiation of a
-   Boolean-valued function. Comparisons retain their relation, and both AND
-   and OR differentiate to AND. See Definition 3.2 (3.2--3.3) of
+   Boolean-valued function. Non-strict comparisons and equality retain their
+   relation; strict ones weaken to non-strict ((e > k)' = e' >= k', Platzer,
+   Logical Foundations of Cyber-Physical Systems, 2018). Both AND and OR
+   differentiate to AND. See also Definition 3.2 (3.2--3.3) of
    https://symbolaris.com/pub/diffcut.pdf. Negations are pushed into comparisons
    first. The initial fragment is polynomial real arithmetic; temporal
    operators, division, disequality and arbitrary calls are rejected.
 
+   With [cofactor = g], comparisons are normalized to h >= 0, h > 0 or
+   h = 0 and produce the Darboux premise h' >= g*h or h' = g*h. Strict
+   inequalities also use >=. See Platzer and Tan, LICS 2018, Lemma 3.2:
+   https://lfcps.org/pub/diffaxiomatic.pdf. The cofactor must be polynomial.
+
    This helper does not establish initial conditions, reset preservation or
    the evolution-domain implication needed for a complete typing rule. *)
 let differentiate_predicate
+    ?cofactor
     ~(derivatives : (Zparsetree.longname * Zparsetree.exp) list)
     (predicate : Zparsetree.exp) : Zparsetree.exp =
   let error e message =
@@ -127,10 +135,78 @@ let differentiate_predicate
                else match relation with
                  | "<" -> ">=" | "<=" -> ">" | ">" -> "<=" | ">=" -> "<"
                  | _ -> error e "Disequality is not supported in predicate derivatives" in
-             app e.loc relation [snd (term a); snd (term b)]
+             (* Strict comparisons differentiate to non-strict ones,
+                (e > k)' = e' >= k' (Platzer, LFCPS 2018): e - k > 0
+                initially and never decreasing stays positive. *)
+             let relation = match relation with
+               | "<" -> "<=" | ">" -> ">=" | r -> r in
+             let a, da = term a and b, db = term b in
+             (match cofactor with
+              | None -> app e.loc relation [da; db]
+              | Some g ->
+                  let g, _ = term g in
+                  let h, dh = match relation with
+                    | "<=" -> sub e.loc b a, sub e.loc db da
+                    | _ -> sub e.loc a b, sub e.loc da db in
+                  app e.loc (if relation = "=" then "=" else ">=")
+                    [dh; mul e.loc g h])
          | _ -> error e "Unsupported predicate derivative (expected comparisons and Boolean connectives)")
     | _ -> error e "Unsupported predicate derivative (expected comparisons and Boolean connectives)" in
   formula false predicate
+
+(* Product syntax in the supplied invariant provides cofactor candidates,
+   not assumptions. In [0 <= h && h*g >= 0], the second conjunct suggests g
+   for the first one, but both conjuncts must still be established and proved.
+   Match products up to association, operand order, unit factors and sign;
+   do not divide by h (which can vanish) or invent rational cofactors. *)
+let darboux_cofactors ~(polynomial : Zparsetree.exp)
+    (invariant : Zparsetree.exp) : Zparsetree.exp list =
+  let binary op a b = mk_app (mk_var op) [a; b] in
+  let zero = {desc = Econst (Efloat 0.0); loc = dummy_loc} in
+  let one = {desc = Econst (Efloat 1.0); loc = dummy_loc} in
+  let number n e = match e.desc with
+    | Econst (Efloat f) -> f = n
+    | Econst (Eint i) -> float_of_int i = n
+    | _ -> false in
+  let rec factors e = match e.desc with
+    | Etypeconstraint (p, _) -> factors p
+    | Eapp (_, {desc = Evar (Name ("" | "~+" | "~+.")); _}, [p]) -> factors p
+    | Eapp (_, {desc = Evar (Name ("~-" | "~-.")); _}, [p]) -> factors p
+    | Eapp (_, {desc = Evar (Name ("-" | "-.")); _}, [a; b])
+        when number 0.0 a -> factors b
+    | Eapp (_, {desc = Evar (Name ("-" | "-.")); _}, [a; b])
+        when number 0.0 b -> factors a
+    | Eapp (_, {desc = Evar (Name ("*" | "*.")); _}, [a; b]) ->
+        factors a @ factors b
+    | _ when number 1.0 e || number (-1.0) e -> []
+    | _ -> [e] in
+  let key e = Pprint.string_of_expr e in
+  let rec remove wanted available = match wanted with
+    | [] -> Some available
+    | h :: hs ->
+        let rec take before = function
+          | [] -> None
+          | x :: xs when key h = key x -> remove hs (List.rev_append before xs)
+          | x :: xs -> take (x :: before) xs in
+        take [] available in
+  let target = factors polynomial in
+  let candidates = ref [] in
+  let rec visit e =
+    (match e.desc with
+     | Eapp (_, {desc = Evar (Name ("*" | "*.")); _}, [_; _])
+         when target <> [] ->
+         (match remove target (factors e) with
+          | Some remaining ->
+              let g = List.fold_left (binary "*.") one remaining in
+              candidates := g :: binary "-." zero g :: !candidates
+          | None -> ())
+     | _ -> ());
+    match e.desc with
+    | Eapp (_, _, args) -> List.iter visit args
+    | Etypeconstraint (p, _) -> visit p
+    | _ -> () in
+  visit invariant;
+  List.sort_uniq (fun a b -> String.compare (key a) (key b)) !candidates
 
 
 (* new code for ** *)
@@ -311,7 +387,9 @@ let save_failing_fq ~(label : string) (fq_txt : string) : string option =
 
 (* [label] names the check being run; it only ever reaches the dumped file name
    and the message that points at it. *)
-let fixpoint_is_safe ?(label = "check") (fq_txt : string) : bool =
+(* Quiet queries try optional proof certificates. A rejected candidate is
+   inconclusive; the final mandatory check still reports and saves failures. *)
+let fixpoint_is_safe ?(label = "check") ?(quiet = false) (fq_txt : string) : bool =
   ensure_fixpoint_installed ();
 debug (Printf.sprintf "%s" fq_txt);
 (* new code display for name of variable rhs & lhs *)
@@ -326,7 +404,7 @@ debug (Printf.sprintf "%s" fq_txt);
       in
       starts "lhs" || starts "rhs")
   |> List.iter debug; *)
-  Printf.printf "\n\n\027[1;36m>>> [CHECKING] %s\027[0m\n%s\n%!"
+  if not quiet then Printf.printf "\n\n\027[1;36m>>> [CHECKING] %s\027[0m\n%s\n%!"
   label fq_txt;
 (* end new code *)
   let tmp_dir = Filename.get_temp_dir_name () in
@@ -337,16 +415,19 @@ debug (Printf.sprintf "%s" fq_txt);
   (* let status = Sys.command (Printf.sprintf "fixpoint %s" (Filename.quote tmp)) in *)
   (* new code display *)
   let t0 = Unix.gettimeofday () in
-  let status = Sys.command (Printf.sprintf "fixpoint %s" (Filename.quote tmp)) in
+  let status = Sys.command (Printf.sprintf "fixpoint %s%s" (Filename.quote tmp)
+    (if quiet then " > /dev/null 2>&1" else "")) in
   let dt = Unix.gettimeofday () -. t0 in
-  if status = 0 then begin
-    let color = if dt > 10.0 then "\027[1;38;5;208m" else "\027[1;32m" in
-    Printf.printf "%s>>> [DONE]  %s (%.2fs)\027[0m\n\n%!" color label dt
-  end else
-  Printf.printf "\027[1;31m>>> [FAILED] %s (%.2fs)\027[0m\n\n%!" label dt;
+  if not quiet then begin
+    if status = 0 then begin
+      let color = if dt > 10.0 then "\027[1;38;5;208m" else "\027[1;32m" in
+      Printf.printf "%s>>> [DONE]  %s (%.2fs)\027[0m\n\n%!" color label dt
+    end else
+      Printf.printf "\027[1;31m>>> [FAILED] %s (%.2fs)\027[0m\n\n%!" label dt
+  end;
 (* end new code *)
   (try Sys.remove tmp with Sys_error _ -> ());
-  if status <> 0 then begin
+  if status <> 0 && not quiet then begin
     match save_failing_fq ~label fq_txt with
     | Some path ->
         Printf.printf
@@ -3623,16 +3704,16 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
         ignore (derivative pre); List.iter (fun v -> ignore (term_derivative v)) value;
         ignore (derivative invariant)) segments;
       let guard_derivatives = List.map term_derivative guards in
-      (* At a genuine upward crossing of a C^2 guard, du >= 0. If du = 0,
-         ddu must also be zero: a nonzero quadratic leading term has the same
-         sign on both sides and cannot be an upward crossing. A zero plateau
-         also has du = ddu = 0 at its endpoint by C^2 continuity. Polynomial
-         guards/vector fields provide this regularity. Keep the degenerate
-         case: cubic crossings need not have du > 0. These facts concern only
+      (* At a genuine upward crossing of a C^1 guard, du >= 0: a guard that is
+         decreasing at the crossing is positive just before it. This is the
+         meaning of up(u) and needs only C^1 regularity, which polynomial
+         guards and vector fields provide. We deliberately assume nothing of
+         higher order (e.g. that du = 0 forces ddu = 0): facts such as "the
+         ball is not at rest on the floor" must instead be proven by an
+         inductive invariant (see bouncing_ball.zls). This fact concerns only
          the pre-reset state, never an arbitrary state of the next flow. *)
       let crossing_conditions = List.map (fun du ->
-        mk_or (binary ">" du zero)
-          (mk_and (mk_eq du zero) (mk_eq (term_derivative du) zero))) guard_derivatives in
+        binary ">=" du zero) guard_derivatives in
       let fresh prefix =
         let rec next () =
           let n = gensym prefix in
@@ -3673,9 +3754,9 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
           mk_and source (List.nth crossing_conditions (segment_index - 1)) in
         let assignments = List.map2 (fun s value -> mk_eq s (at pre value)) start value in
         let assumptions = mk_big_and (at pre source :: assignments) in
-        let check suffix lhs goal =
+        let is_safe ?(quiet=false) suffix lhs goal =
           match goal.desc with
-          | Econst (Ebool true) -> ()
+          | Econst (Ebool true) -> true
           | _ ->
               let label = name ^ ":" ^ label ^ "-" ^ suffix in
               (* Fixpoint rejects a RHS that simplifies to an empty conjunction
@@ -3687,7 +3768,10 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
                 ~lhs:(mk_refine value_var "float" lhs)
                 ~rhs:(mk_refine value_var "float" (mk_eq (mk_var goal_name) mk_true))
                 ~env () in
-              if not (fixpoint_is_safe ~label query) then fail (label ^ " obligation failed") in
+              fixpoint_is_safe ~label ~quiet query in
+        let check suffix lhs goal =
+          if not (is_safe suffix lhs goal) then
+            fail (name ^ ":" ^ label ^ "-" ^ suffix ^ " obligation failed") in
         check "establish" assumptions
           (mk_and (at start safety) (at start invariant));
         (* Differential cuts, in annotation order. Every conjunct is
@@ -3700,12 +3784,43 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
           | _ -> [p] in
         let parts = conjuncts invariant in
         let proven = ref [] in
+        (* Each atomic comparison may use its own fixed polynomial cofactor.
+           As in differential induction, both sides of AND and OR must have
+           preservation proofs. Negation is pushed to the comparison first.
+           No candidate predicate is added to the flow assumptions here. *)
+        let rec check_darboux suffix lhs negated p =
+          let recur = check_darboux suffix lhs in
+          match p.desc with
+          | Etypeconstraint (p, _) -> recur negated p
+          | Eapp (_, {desc = Evar (Name ""); _}, [p]) -> recur negated p
+          | Eapp (_, {desc = Evar (Name "not"); _}, [p]) -> recur (not negated) p
+          | Eapp (_, {desc = Evar (Name ("&&" | "||")); _}, [p; q]) ->
+              recur negated p; recur negated q
+          | Eapp (_, {desc = Evar (Name ("=" | "<" | "<=" | ">" | ">=")); _}, [a; b]) ->
+              (* Factor matching ignores the sign of h, so a-b also finds
+                 witnesses for upper bounds and negated comparisons. *)
+              let h = binary "-." a b in
+              let atom = if negated then mk_not p else p in
+              let candidates = List.sort_uniq (fun a b -> String.compare
+                (Pprint.string_of_expr a) (Pprint.string_of_expr b))
+                (darboux_cofactors ~polynomial:h invariant @
+                 darboux_cofactors ~polynomial:(binary "-." b a) invariant) in
+              let accepted = List.exists (fun cofactor ->
+                let goal = differentiate_predicate ~cofactor ~derivatives atom in
+                let safe = is_safe ~quiet:true (suffix ^ "-darboux") lhs (at flow goal) in
+                if safe then debug (Printf.sprintf "[Darboux] %s:%s-%s: %s"
+                  name label suffix (Pprint.string_of_expr goal));
+                safe) candidates in
+              if not accepted then check suffix lhs (at flow (derivative atom))
+          | _ ->
+              let atom = if negated then mk_not p else p in
+              check suffix lhs (at flow (derivative atom)) in
         List.iteri (fun i part ->
           let suffix = if List.length parts = 1 then "flow" else
             Printf.sprintf "flow-%d" (i + 1) in
-          check suffix (mk_big_and
-            [assumptions; at start invariant; domain; mk_big_and !proven])
-            (at flow (derivative part));
+          let lhs = mk_big_and
+            [assumptions; at start invariant; domain; mk_big_and !proven] in
+          check_darboux suffix lhs false part;
           proven := at flow part :: !proven) parts;
         check "bridge" (mk_big_and [assumptions; domain; at flow invariant])
           (at flow safety)) segments;

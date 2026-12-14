@@ -1,0 +1,6 @@
+(* T1-flow-1 *)
+(* L(v^2) vanishes at v=0, but no polynomial cofactor proves preservation
+   over the whole domain when v'=1. The hint is never a flow assumption. *)
+let hybrid bad () = x where
+  rec der (x : {v:float | v *. v = 0.0}) = 1.0
+    init (0.0 : {v:float | v *. v = 0.0 && (v *. v) *. 1.0 = 0.0})

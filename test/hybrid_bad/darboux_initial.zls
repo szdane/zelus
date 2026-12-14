@@ -1,0 +1,4 @@
+(* T1-establish *)
+let hybrid bad () = x where
+  rec der (x : {v:float | v > 0.0}) = -. x
+    init (0.0 : {v:float | v > 0.0 && v *. (-1.0) <= 0.0})
