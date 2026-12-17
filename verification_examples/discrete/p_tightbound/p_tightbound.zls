@@ -1,0 +1,203 @@
+(* P discrete simple sys *)
+
+(* Parametric version *)
+
+let r : {r : float | globally(true)} = 1.
+
+let dt : {dt : float | globally(0. < dt)} = 0.1 
+
+let kp : {kp : float | globally((0. < kp) && (kp *. dt < 2.) && (kp *. dt <> 1.))} = 0.2 *. 1. /. dt
+
+let x0 : {x0 : float|globally(true)} = 0.
+let error0 : {error0 : float|globally(error0 = r -. x0)} = r -. x0
+
+let kmin : {kmin : float|globally(kmin = 5.)} = 5.
+
+let eps : {eps : float|globally((eps = (1. -. kp *. dt) ** kmin *. error0) && (true))} = (1. -. kp *. dt) ** kmin *. error0
+
+let node exec () : {(vx:float)*(ve:float)|(true)} =
+  let rec init xk1 = x0
+  and (xk : {xk:float|globally(((x0 <= r) && (0. < (1. -. kp *. dt)) && (x0 <= xk && xk <= r)) || 
+                               ((r < x0) && (0. < (1. -. kp *. dt)) && (r <= xk && xk <= x0)) ||
+                               ((x0 <= r) && ((1. -. kp *. dt) < 0.) && (x0 <= xk && xk <= 2. *. r -. x0)) ||
+                               ((r < x0) && ((1. -. kp *. dt) < 0.) && (2. *. r -. x0 <= xk && xk <= x0)))}) = last xk1
+
+  and (errork : {errork:float|globally((errork = r -. xk))}) = r -. xk
+  and (uk : {uk:float|globally(uk = kp *. errork)}) = kp *. errork
+  and (xk1 : {xk1:float|globally(xk1 = xk +. uk *. dt)}) = xk +. uk *. dt
+
+
+(* for every k >= kmin, errork <= eps: *)
+and (errorkmin : {errorkmin:float|globally((((x0 <= r) && (0. < (1. -. kp *. dt))) && ((0. <= errorkmin) && (errorkmin <= eps))) || 
+                                           (((x0 > r) && (0. < (1. -. kp *. dt))) && ((eps <= errorkmin) && (errorkmin <= 0.))) ||
+                                           (((x0 <= r) && (0. > (1. -. kp *. dt))) && (((-1.) *. abs(eps) <= errorkmin) && (errorkmin <= abs(eps)))) || 
+                                           (((x0 > r) && (0. > (1. -. kp *. dt))) && (((-1.) *. abs(eps) <= errorkmin) && (errorkmin <= abs(eps)))))}) = (1. -. kp *. dt) ** kmin *. errork
+
+(* and (errorkmin : {errorkmin:float|globally(((-1.) *. abs(eps) <= errorkmin) && (errorkmin <= abs(eps) ))}) = (1. -. kp *. dt) ** kmin *. errork *)
+
+in xk, errork 
+
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let xk, errork = exec () in
+
+        print_float xk;
+        print_string ",";
+        print_float errork;
+        print_string ",";
+        print_float eps;
+        print_string ",";
+        print_float kmin;
+        print_string ",";
+        print_float r;
+        print_newline ()) else ()
+
+
+
+        
+
+(* let r : {r : float | globally(r = 1.)} = 1.
+
+let dt : {dt : float | globally(dt = 0.1)} = 0.1
+
+let kp : {kp : float | globally(kp = 2.)} = 2.
+
+let x0 : {x0 : float | globally(x0 = 0.)} = 0.
+let error0 : {error0 : float | globally((error0 = r -. x0) && (error0 = 1.))} = r -. x0
+
+let eps0 : {eps0 : float | globally(eps0 = 0.5)} = 0.5
+
+let kmin : {kmin : float | globally((kmin = (error0 -. eps0) /. (kp *. dt *. eps0)))}
+  = (error0 -. eps0) /. (kp *. dt *. eps0)
+
+
+let n6 : {n6 : float | globally(((64. <= kmin) && (n6 = 64.)) || ((kmin < 64.) && (n6 = 0.)))}
+  = if 64. <= kmin then 64. else 0.
+let x6 : {x6 : float | globally((x6 = kmin -. n6) && (x6 = 5.))} = kmin -. n6
+
+let n5 : {n5 : float | globally(((32. <= x6) && (n5 = n6 +. 32.)) || ((x6 < 32.) && (n5 = n6)))}
+  = if 32. <= x6 then n6 +. 32. else n6
+let x5 : {x5 : float | globally((x5 = kmin -. n5) && (x5 = 5.))} = kmin -. n5
+
+let n4 : {n4 : float | globally(((16. <= x5) && (n4 = n5 +. 16.)) || ((x5 < 16.) && (n4 = n5)))}
+  = if 16. <= x5 then n5 +. 16. else n5
+let x4 : {x4 : float | globally((x4 = kmin -. n4) && (x4 = 5.))} = kmin -. n4
+
+let n3 : {n3 : float | globally(((8. <= x4) && (n3 = n4 +. 8.)) || ((x4 < 8.) && (n3 = n4)))}
+  = if 8. <= x4 then n4 +. 8. else n4
+let x3 : {x3 : float | globally((x3 = kmin -. n3) && (x3 = 5.))} = kmin -. n3
+
+let n2 : {n2 : float | globally(((4. <= x3) && (n2 = n3 +. 4.)) || ((x3 < 4.) && (n2 = n3)))}
+  = if 4. <= x3 then n3 +. 4. else n3
+let x2 : {x2 : float | globally((x2 = kmin -. n2) && (x2 = 1.))} = kmin -. n2
+
+let n1 : {n1 : float | globally(((2. <= x2) && (n1 = n2 +. 2.)) || ((x2 < 2.) && (n1 = n2)))}
+  = if 2. <= x2 then n2 +. 2. else n2
+let x1 : {x1 : float | globally((x1 = kmin -. n1) && (x1 = 1.))} = kmin -. n1
+
+let n : {n : float | globally(((1. <= x1) && (n = n1 +. 1.)) || ((x1 < 1.) && (n = n1)))}
+  = if 1. <= x1 then n1 +. 1. else n1
+let f : {f : float | globally((f = kmin -. n) && (f = 0.))} = kmin -. n
+
+let kmin_ceiling : {kmin_ceiling : float | globally((((f = 0.) && (kmin_ceiling = n)) || ((0. < f) && (kmin_ceiling = n +. 1.))) && (kmin_ceiling = 5.))}
+  = if f = 0. then n else n +. 1.
+
+let eps : {eps : float | globally((eps = (1. -. kp *. dt) ** kmin_ceiling *. error0) && (true))}
+  = (1. -. kp *. dt) ** kmin_ceiling *. error0
+
+
+
+let node exec () : {(vx:float)*(ve:float)|(true)} =
+  let rec init xk1 = x0
+  and (xk : {xk:float|globally(((x0 <= r) && (0. < (1. -. kp *. dt)) && (x0 <= xk && xk <= r)) || 
+                               ((r < x0) && (0. < (1. -. kp *. dt)) && (r <= xk && xk <= x0)) ||
+                               ((x0 <= r) && ((1. -. kp *. dt) < 0.) && (x0 <= xk && xk <= 2. *. r -. x0)) ||
+                               ((r < x0) && ((1. -. kp *. dt) < 0.) && (2. *. r -. x0 <= xk && xk <= x0)))}) = last xk1
+
+  and (errork : {errork:float|globally((errork = r -. xk))}) = r -. xk
+  and (uk : {uk:float|globally(uk = kp *. errork)}) = kp *. errork
+  and (xk1 : {xk1:float|globally(xk1 = xk +. uk *. dt)}) = xk +. uk *. dt
+
+  and (abs_eps : {abs_eps:float|globally(abs_eps = (-1.) ** (kmin) *. eps)}) = (-1.) ** (kmin) *. eps
+
+  and (errorkmin : {errorkmin:float|globally((((x0 <= r) && (0. < (1. -. kp *. dt))) && ((0. <= errorkmin) && (errorkmin <= eps))) || 
+                                             (((x0 > r) && (0. < (1. -. kp *. dt))) && ((eps <= errorkmin) && (errorkmin <= 0.))) ||
+                                             (((x0 <= r) && (0. > (1. -. kp *. dt))) && (((-1.) *. abs_eps <= errorkmin) && (errorkmin <= abs_eps))) || 
+                                             (((x0 > r) && (0. > (1. -. kp *. dt))) && ((abs_eps <= errorkmin) && (errorkmin <= (-1.) *. abs_eps))))}) = (1. -. kp *. dt) ** kmin_ceiling *. errork
+
+in xk, errork
+
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let xk, errork = exec () in
+
+        print_float xk;
+        print_string ",";
+        print_float errork;
+        print_string ",";
+        print_float eps;
+        print_string ",";
+        print_float kmin;
+        print_string ",";
+        print_float r;
+        print_newline ()) else () *)
+
+
+
+(* With next(...) *)
+
+(* let node exec () : {(vx:float)*(ve:float)|(true)} =
+  let rec init xk1 = 0.
+  and (xk : {xk:float|(xk = 0. && nxt(globally((xk = last_xk1) && (true))))}) = last xk1
+
+  and init errork1 = 1.
+  (* and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1 *)
+  and (errork : {errork:float|(errork = 1. && nxt(globally((errork = last_errork1))))}) = last errork1
+  and (errork1 : {errork1:float|(globally((errork1 = (1. -. kp *. dt) *. errork)))}) = (1. -. kp *. dt) *. errork
+
+  and (uk : {uk:float|globally(uk = kp *. errork)}) = kp *. errork
+  and (xk1 : {xk1:float|globally(xk1 = xk +. uk *. dt)}) = xk +. uk *. dt
+
+  (* and (errorkmin : {errorkmin:float|globally((0. <= errorkmin) && (errorkmin <= eps *. r))}) = (1. -. kp *. dt) ** kmin *. errork *)
+  and (errorkmin : {errorkmin:float|errorkmin = 1. && nxt(globally(errorkmin = errork && (0. <= errorkmin) && (errorkmin <= 0.8 *. r)))}) = errork
+in xk, errork *)
+
+
+
+(* With a counter *)
+
+(* let node exec () : {(vx:float)*(ve:float)|(true)} =
+  let rec init xk1 = 0.
+  and (xk : {xk:float|(xk = 0. && nxt(globally((xk = last_xk1 && xk >= 0.))))}) = last xk1
+  and init cnt1 = 0.
+  and (cnt : {cnt:float|(cnt = 0. && nxt(globally((cnt = last_cnt1 && cnt >= 1.))))}) = last cnt1
+  and (cnt1 : {cnt1:float|globally((cnt1 = cnt +. 1.) && (cnt1 >= cnt +. 1.))}) = cnt +. 1.
+
+
+  and (errork : {errork:float|(errork = 1. && nxt(globally((errork = r -. xk) && (0. <= errork && errork <= 1.))))}) = r -. xk
+  and (uk : {uk:float|globally(uk = kp *. errork)}) = kp *. errork
+  and (xk1 : {xk1:float|globally(xk1 = xk +. uk *. dt)}) = xk +. uk *. dt
+
+  and (errorkmin : {errorkmin:float|globally((0. <= errorkmin) && (errorkmin <= eps *. r))}) = (1. -. kp *. dt) ** kmin *. errork
+
+
+  and (test : {test:float|(cnt < kmin || errorkmin <= eps *. r)}) = kp *. errork
+
+
+  (* and (test : {test:float|(cnt >= kmin && errorkmin <= eps *. r)}) = kp *. errork *)
+  (* and (test2 : {test2:float|true && nxt(globally((errork <= 0.8)))}) = errork *)
+  (* and (test3 : {test3:float|globally((cnt < kmin) || (cnt >= kmin && errork <= 1.))}) = errork *)
+(* and (test3 : {test3:float|globally((cnt < kmin) || ((0. -.eps *. r <= errork) && (errork <= eps *. r)))}) = errork *)
+(* and (test3 : {test3:float|nxt(globally((0. -. eps *. r <= errork) && (errork <= eps *. r)))}) = errork *)
+(* and (test_cnt : {test_cnt:float|(cnt = 0. && nxt(globally(cnt >= 1.)))}) = cnt *)
+
+in xk, errork *)
+
+
+
+
+

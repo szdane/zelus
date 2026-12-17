@@ -47,10 +47,10 @@ exception Predicate_derivative_error of Zlocation.location * string
    zero; an absent variable is an error, rather than an implicit constant.
 
    This is the differential-induction derivative, not differentiation of a
-   Boolean-valued function. Non-strict comparisons and equality retain their
+  Boolean-valued function. Non-strict comparisons and equality retain their
    relation; strict ones weaken to non-strict ((e > k)' = e' >= k', Platzer,
    Logical Foundations of Cyber-Physical Systems, 2018). Both AND and OR
-   differentiate to AND. See also Definition 3.2 (3.2--3.3) of
+   differentiate to AND. See also Definition 3.2 (3.2--3.3) of   
    https://symbolaris.com/pub/diffcut.pdf. Negations are pushed into comparisons
    first. The initial fragment is polynomial real arithmetic; temporal
    operators, division, disequality and arbitrary calls are rejected.
@@ -210,27 +210,25 @@ let darboux_cofactors ~(polynomial : Zparsetree.exp)
 
 
 (* new code for ** *)
-
-(* Extract a constant from a refinement predicate. *)
 let rec const_value_of_pred (p : Zparsetree.exp) : Zparsetree.exp option =
   match p.Zparsetree.desc with
-  | Zparsetree.Eapp (_, { Zparsetree.desc = Zparsetree.Evar (Name "="); _ }, [ { Zparsetree.desc = Zparsetree.Evar (Name "v"); _ }; ({ Zparsetree.desc = Zparsetree.Econst _; _ } as c) ]) -> Some c
+  | Zparsetree.Eapp (_, { Zparsetree.desc = Zparsetree.Evar (Name "="); _ }, [ { Zparsetree.desc = Zparsetree.Evar (Name "v"); _ }; 
+  ({ Zparsetree.desc = Zparsetree.Econst _; _ } as c) ]) -> Some c
   | Zparsetree.Eapp (_, { Zparsetree.desc = Zparsetree.Evar (Name "="); _ }, [ ({ Zparsetree.desc = Zparsetree.Econst _; _ } as c); { Zparsetree.desc = Zparsetree.Evar (Name "v"); _ } ]) -> Some c
   | Zparsetree.Eapp (_, { Zparsetree.desc = Zparsetree.Evar (Name "&&"); _ }, [a; b]) ->
       (match const_value_of_pred a with
        | Some c -> Some c
        | None -> const_value_of_pred b)
-  | Zparsetree.Eapp (_, { Zparsetree.desc = Zparsetree.Evar (Name ""); _ }, [inner]) -> const_value_of_pred inner
+  | Zparsetree.Eapp (_, { Zparsetree.desc = Zparsetree.Evar (Name ""); _ }, [inner]) -> 
+    const_value_of_pred inner
   | _ -> None
 
-(* Convert an integer or integral float constant into an OCaml int. *)
 let int_of_const (c : Zparsetree.exp) : int option =
   match c.Zparsetree.desc with
   | Zparsetree.Econst (Eint n) -> Some n
   | Zparsetree.Econst (Efloat f) when Float.is_integer f -> Some (int_of_float f)
   | _ -> None
 
-(* Extract the integer value of an exponent. *)
 let rec exponent_value (ex : Zparsetree.exp) : int option =
   match ex.Zparsetree.desc with
   | Zparsetree.Evar (Name p) ->
@@ -391,7 +389,7 @@ let save_failing_fq ~(label : string) (fq_txt : string) : string option =
    inconclusive; the final mandatory check still reports and saves failures. *)
 let fixpoint_is_safe ?(label = "check") ?(quiet = false) (fq_txt : string) : bool =
   ensure_fixpoint_installed ();
-debug (Printf.sprintf "%s" fq_txt);
+(* debug (Printf.sprintf "%s" fq_txt); *)
 (* new code display for name of variable rhs & lhs *)
   (* Printf.printf "\n\n\027[1;36m>>> [CHECKING] %s\027[0m%!" label;
   fq_txt
@@ -811,12 +809,64 @@ let to_zpt_refine_canon (t : Zelus.type_expression) : Zparsetree.type_expression
 
  
 
-let run_fq ?(later=false) name lhs rhs =
-  let fq_query = Gen.to_fq "v" ~cid:5 ~lhs:lhs ~rhs:rhs ~env:(current_env ~later ()) () in
-  (*search for fixpoint query io*)
-  (* debug (Printf.sprintf "%s" fq_query); *)
-  fixpoint_is_safe ~label:name fq_query
+(* new code lhs = rhs then no call to the solver*)
+let strip_outer_parens s =
+  let s = String.trim s in
+  let rec aux s =
+    let n = String.length s in
+    if n < 2 || s.[0] <> '(' || s.[n - 1] <> ')' then s
+    else
+      let depth = ref 0 in
+      let encloses_all = ref true in
+      for i = 0 to n - 1 do
+        if s.[i] = '(' then incr depth;
+        if s.[i] = ')' then decr depth;
+        if !depth = 0 && i < n - 1 then encloses_all := false
+      done;
+      if !encloses_all && !depth = 0 then
+        aux (String.sub s 1 (n - 2))
+      else s
+  in
+  aux s
 
+  let compact s =
+  String.to_seq s
+  |> Seq.filter (fun c -> not (List.mem c [' '; '\n'; '\t'; '\r']))
+  |> String.of_seq
+
+let same_type lhs rhs =
+  match lhs.desc, rhs.desc with
+  | Zparsetree.Erefinement ((b1, t1), p1),
+    Zparsetree.Erefinement ((b2, t2), p2) ->
+      b1 = b2
+      && Pprint.string_of_type t1 = Pprint.string_of_type t2
+      && compact (strip_outer_parens (Pprint.string_of_expr p1))
+         = compact (strip_outer_parens (Pprint.string_of_expr p2))
+  | _ ->
+      Pprint.string_of_type lhs = Pprint.string_of_type rhs
+
+let run_fq ?(later=false) name lhs rhs =
+  let lhs_txt = Pprint.string_of_type lhs in
+  let rhs_txt = Pprint.string_of_type rhs in
+
+  if same_type lhs rhs then begin
+    Printf.printf "\n\n\027[1;36m>>> [CHECKING] %s\027[0m\n" name;
+    Printf.printf "[LHS] %s\n" lhs_txt;
+    Printf.printf "[RHS] %s\n%!" rhs_txt;
+
+    Printf.printf
+      "\n\027[1;32m>>> [SKIPPED] %s : lhs and rhs identical\027[0m\n%!"
+      name;
+    true
+  end
+  else begin
+    let fq_query =
+      Gen.to_fq "v" ~cid:5 ~lhs ~rhs ~env:(current_env ~later ()) ()
+    in
+    fixpoint_is_safe ~label:name fq_query
+  end
+
+  (* end new code lhs = rhs *)
 let rhs_var_name (e:Zelus.exp) : string option =
   match e.e_desc with
   | Zelus.Elocal { source = y } -> Some y

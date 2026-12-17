@@ -1,0 +1,109 @@
+(* P discrete simple sys *)
+
+(* let r : {r : float | globally(r = 1.)} = 1. 
+
+let dt : {dt : float | globally(dt = 0.1)} = 0.1 
+
+let kp : {kp : float | globally(kp = 2.)} = 2.
+
+let x0 : {x0 : float | globally(x0 = 0.)} = 0.
+
+
+
+let node exec () : {(vx:float)*(vu:float)*(ve:float)|true} = 
+  let rec init xk1 = x0 
+
+  and (xk : {xk:float|globally(((x0 <= r) && (0. <= (1. -. kp *. dt)) && (x0 <= xk && xk <= r)) || 
+                               ((r < x0) && (0. <= (1. -. kp *. dt)) && (r <= xk && xk <= x0)) ||
+                               ((x0 <= r) && ((1. -. kp *. dt) < 0.) && (x0 <= xk && xk <= 2. *. r -. x0)) ||
+                               ((r < x0) && ((1. -. kp *. dt) < 0.) && (2. *. r -. x0 <= xk && xk <= x0)))}) = last xk1
+
+  and (errork : {errork:float|globally(errork = r -. xk)}) = r -. xk
+
+  and (uk : {uk:float|globally(uk = kp *. errork)}) = kp *. errork
+
+  and (xk1 : {xk1:float|globally(xk1 = xk +. uk *. dt)}) = xk +. uk *. dt
+  
+in xk, uk, errork
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let x, u, error = exec () in
+
+        print_float x;
+        print_string ",";
+        print_float u;
+        print_string ",";
+        print_float error;
+        print_newline ()
+
+    )
+  else () *)
+
+
+(* Descrete PID applied to sys (controlled mass spring) target at 1.0 *)
+
+let r : {v : float | globally(v = 1.)} = 1.           (* Desired reference *)
+let mass : {v:float | globally(v = 3.)} = 3.          (* Mass *)
+let k : {v:float | globally(v = 10.)} = 10.           (* Spring stiffness *)
+let b : {v:float | globally(v = 4.)} = 4.             (* Damping coefficient *)
+
+let kp : {v:float | globally(v = 30.)} = 30.
+let ki : {v:float | globally(v = 0.)} = 0.
+
+
+let dt : {v:float | globally(v = 0.1)} = 0.1
+
+
+
+
+
+let node exec () : {(vx:float)*(vu:float)*(ve:float)*(vd:float)|true} =
+  let rec init xk1 = 0.
+  and (xk : {xk:float|globally(xk = last_xk1)}) = last xk1
+  and (xk1 : {xk1:float|globally(xk1 = xk +. speedk *. dt)}) = xk +. speedk *. dt
+
+  and init speedk1 = 0.
+  and (speedk : {speedk:float|globally(speedk = last_speedk1)}) = last speedk1
+  and (speedk1 : {speedk1:float|globally(speedk1 = speedk +. (-.k *. xk -. b *. speedk +. uk) *. dt /. mass)}) = speedk +. (-.k *. xk -. b *. speedk +. uk) *. dt /. mass
+
+  and (uk : {uk:float|globally(uk = kp *. errork +. ki *. integralk)}) = kp *. errork +. ki *. integralk
+
+  and init errork1 = 1.
+  and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1
+  and (errork1 : {errork1:float|globally(errork1 = r -. xk1)}) = r -. xk1
+
+  and init integralk1 = 0.
+  and (integralk : {integralk:float|globally(integralk = last_integralk1)}) = last integralk1
+  and (integralk1 : {integralk1:float|globally(integralk1 = integralk +. errork1 *. dt)}) = integralk +. errork1 *. dt
+
+  (* and init qk1 = -2.
+  and (qk : {qk:float|globally(qk = last_qk1)}) = last qk1
+  and (qk1 : {qk1:float|globally(qk1 = integralk1 -. 2.)}) = integralk1 -. 2.
+
+  and init energyk1 = 98.90
+  and (energyk : {energyk:float|globally(true)}) = last energyk1 *)
+
+  (* and (energyk1 : {energyk1:float|globally((energyk1 = (9.908 *. errork1 -. 0.983 *. speedk1 +. 2.883 *. qk1) ** 2. +. (3.712 *. speedk1 -. 0.376 *. qk1) ** 2. +. (4.505 *. qk1) ** 2.) && (energyk1 <= 0.99))}) = 
+    (9.908 *. errork1 -. 0.983 *. speedk1 +. 2.883 *. qk1) ** 2. +. (3.712 *. speedk1 -. 0.376 *. qk1) ** 2. +. (4.505 *. qk1) ** 2. *)
+
+  (* and (xkbound : {xkbound:float|globally(-1 +. r <= xkbound && xkbound <= 1. +. r)}) = xk *)
+
+
+
+in xk, uk, errork, integralk
+
+
+
+  let hybrid main () =
+    let rec trigger = (period (0.1))  
+  in present trigger -> (let xk, uk, errork, derivativek = exec () 
+                        in
+                        print_float xk;
+                        print_string ",";
+                        print_float uk;
+                        print_string ",";
+                        print_float errork;
+                        print_string ",";
+                        print_float derivativek;
+                        print_newline () ) else ()

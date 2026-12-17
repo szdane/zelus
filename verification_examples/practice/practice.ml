@@ -1,25 +1,25 @@
 (* The Zelus compiler, version 2.2-dev
-  (2026-11-19-21:10) *)
+  (2026-12-9-19:14) *)
 open Ztypes
 type ('a) _exec =
-  { mutable b_29 : 'a }
+  { mutable xk1_29 : 'a }
 
 let exec  = 
    let exec_alloc _ =
-     ();{ b_29 = (42.:float) } in
+     ();{ xk1_29 = (42.:float) } in
   let exec_reset self  =
-    (self.b_29 <- 100.:unit) in 
+    (self.xk1_29 <- 1.:unit) in 
   let exec_step self () =
-    ((let (l_30:float) = self.b_29 in
-      let ((a_28:float): float) = l_30 in
-      let ((copy_44:float): float) = (-.) a_28  1. in
-      self.b_29 <- copy_44 ; self.b_29):float) in
+    ((let (l_30:float) = self.xk1_29 in
+      let ((xk_28:float): float) = l_30 in
+      let ((copy_44:float): float) = (+.) xk_28  1. in
+      self.xk1_29 <- copy_44 ; xk_28):float) in
   Node { alloc = exec_alloc; reset = exec_reset ; step = exec_step }
 type ('f , 'e , 'd , 'c , 'b , 'a) _main =
   { mutable major_32 : 'f ;
     mutable h_39 : 'e ;
     mutable i_37 : 'd ;
-    mutable h_35 : 'c ; mutable result_34 : 'b ; mutable b_42 : 'a }
+    mutable h_35 : 'c ; mutable result_34 : 'b ; mutable xk1_42 : 'a }
 
 let main (cstate_46:Ztypes.cstate) = 
   
@@ -28,7 +28,7 @@ let main (cstate_46:Ztypes.cstate) =
     { major_32 = false ;
       h_39 = 42. ;
       i_37 = (false:bool) ;
-      h_35 = (42.:float) ; result_34 = (():unit) ; b_42 = (42.:float) } in
+      h_35 = (42.:float) ; result_34 = (():unit) ; xk1_42 = (42.:float) } in
   let main_step self ((time_31:float) , ()) =
     ((self.major_32 <- cstate_46.major ;
       (let (result_51:unit) =
@@ -43,16 +43,16 @@ let main (cstate_46:Ztypes.cstate) =
              (begin match trigger_33 with
                     | true ->
                         let () = () in
-                        let (l_43:float) = self.b_42 in
-                        let ((a_41:float): float) = l_43 in
-                        let ((copy_45:float): float) = (-.) a_41  1. in
-                        self.b_42 <- copy_45 ;
-                        (let (x_40:float) = self.b_42 in
+                        let (l_43:float) = self.xk1_42 in
+                        let ((xk_41:float): float) = l_43 in
+                        let ((copy_45:float): float) = (+.) xk_41  1. in
+                        self.xk1_42 <- copy_45 ;
+                        (let (x_40:float) = xk_41 in
                          let _ = print_float x_40 in
                          self.result_34 <- print_newline ())
                     | _ -> self.result_34 <- ()  end) ; self.result_34)) in
        cstate_46.horizon <- min cstate_46.horizon  self.h_39 ; result_51)):
     unit) in 
   let main_reset self  =
-    ((self.i_37 <- true ; self.b_42 <- 100.):unit) in
+    ((self.i_37 <- true ; self.xk1_42 <- 1.):unit) in
   Node { alloc = main_alloc; step = main_step ; reset = main_reset }

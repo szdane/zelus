@@ -1,0 +1,131 @@
+(* P continuous simple sys *)
+
+(* let r : {r : float|globally(r = 1.)} = 1.
+let dt : {dt : float|globally(dt = 0.1)} = 0.1
+let kp : {kp : float|globally(kp = 2.)} = 2.
+let speed0 : {speed0 : float | globally(speed0 = 0. )} = 0.
+
+
+(* Works *)
+(* P continuous simple sys *)
+(* let hybrid exec () =
+  let rec der (x : {x:float |globally ((0. <= x) && (x <= r))}) = kp *. (1. -. x)
+    init ((speed0) : {v:float | globally ((0. <= x) && (kp -. kp *. v >= -. kp *. v) && 
+                                     (x <= r) && (-. (kp *. (r -. v))) >= (-. kp) *. (r -. v))})
+ 
+  and (error : {error:float|globally(error = r -. x)}) = r -. x
+  and (u : {u:float|globally(u = kp *. error)}) = kp *. error
+in x *) *)
+
+
+
+let r  : {r  : float | globally(r = 30.)} = 30.
+let dt : {dt : float | globally(dt = 0.1)} = 0.1
+let c  : {c  : float | globally(c = 0.05)} = 0.05  (* friction *)
+let kp : {kp : float | globally(kp = 2.)} = 02.
+let ki : {ki : float | globally(ki = 0.1)} = 0.1
+let speed0 : {speed0 : float | globally(speed0 = 0. )} = 0.
+
+
+(* Works *)
+(* P continuous cruise control with friction *)
+(* let hybrid exec () =
+  let rec der (speed : {speed:float |globally ((0. <= speed) && (speed <= r))}) = kp *. (r -. speed) -. c *. speed
+    init ((speed0) : {v:float | globally ((0. <= v) && ((-. (kp +. c) *. (r -. v) +. c *. r) >= -. (kp +. c) *. (r -. v)) && 
+                                          (v <= r) && (-.(kp +. c) *. v +. kp *. r >= -.(kp +. c) *. v))})
+ 
+  and (error : {error:float|globally(error = r -. speed)}) = r -. speed
+  and (u : {u:float|globally(u = kp *. error)}) = kp *. error
+in speed *)
+
+
+
+let brake : {r:float | globally(r = -4.)} = -4.
+let k_brake : {r:float | globally (r = 0.125)} = 0.125
+let initial_distance : {r:float | globally (r = 60.)} = 60.
+let security_distance : {r:float | globally(r = 20.)} = 20.
+let lead_speed : {r:float | globally (r = 25.)} = 25.
+
+
+let hybrid exec () =
+  let rec der ((distance, speed, mode) : {(d:float) * (s:float) * (m:float) | globally ((0. <= s) && (s <= r) && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed))}) = (lead_speed -. speed, (kp *. (r -. speed) -. c *. speed) *. mode, 0.)
+    init ((initial_distance, speed0, 1.) : {(d:float) * (s:float) * (a:float) | globally((0. <= s) && ((-. (kp +. c) *. (r -. s) +. c *. r) >= -. (kp +. c) *. (r -. s)) && (s <= r) && (-.(kp +. c) *. s +. kp *. r >= -.(kp +. c) *. s))})
+    reset up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+      ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | a = 0. && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+      | up (-. speed +. lead_speed) ->
+      ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | a = 0. && s = lead_speed && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+
+  and (error : {error:float|globally(error = r -. speed)}) = r -. speed
+  and (u : {u:float|globally(u = kp *. error)}) = kp *. error
+in speed
+
+
+(* For paper *)
+(* let hybrid exec () =
+  let rec der speed = kp *. (r -. speed) -. c *. speed
+    init (speed0)
+ 
+  and error = r -. speed
+  and u = kp *. error
+in speed *)
+
+(* Not working *)
+(* PI continuous cruise control with friction *)
+(* let hybrid exec () =
+  let rec der ((speed, integral) : {(speed:float)*(integral:float) |globally ((0. <= speed) && (speed <= r))}) = (kp *. (r -. speed) +. ki *. integral -. c *. speed, r -. speed)
+    init ((speed0, 0.) : {(v:float)*(i:float) | globally ((0. <= speed) && (speed <= r) && ((-. (kp +. c) *. (r -. v) +. c *. r) >= -. (kp +. c) *. (r -. v)) && (-.(kp +. c) *. v +. kp *. r >= -.(kp +. c) *. v))})
+ 
+  and (error : {error:float|globally(error = r -. speed)}) = r -. speed
+  and (u : {u:float|globally(u = kp *. error)}) = kp *. error
+in speed *)
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1))
+    and x = exec () 
+  in present trigger -> (
+                        print_float x;        
+                        print_string ",";
+
+      
+                        print_newline ()) else ()
+
+
+
+
+
+
+(* Continuous system with a sampled p controller *)
+(* let pid (x:{(vx:float) | true}) : {(ve:float)*(vu:float)|globally((error = r -. x) && (u = kp *. error))} =
+  let rec (error : {error:float|globally(error = r -. x)}) = r -. x
+  and (u : {u:float|globally(u = kp *. error)}) =  kp *. error
+in error, u *)
+
+(* let pide (x:{(vx:float) | true}) : {(error:float)|globally(error = r -. x)} =
+  let rec (error : {error:float|globally(error = r -. x)}) = r -. x
+  and (u : {u:float|globally(u = kp *. error)}) =  kp *. error
+in error
+
+let pidu (x:{(vx:float) | true}) : 
+  {(u:float)|globally(u = kp *. error)} =
+  let rec (error : {error:float|globally(error = r -. x)}) = r -. x
+  and (u : {u:float|globally(u = kp *. error)}) =  kp *. error
+in u *)
+
+
+(* let hybrid exec () = 
+  let rec trigger = (period (dt))
+
+  (* and error, u = present(trigger) -> pid (x) init (1., 0.) *)
+
+  (* and ((error,u) : {(errork:float)*(u:float)|globally((error = r -. x) && (u = kp *. error))}) = present(trigger) -> pid (x) init (1., 0.) *)
+
+  (* and (error : {(errork:float)|globally(error = r -. x)}) = present(trigger) -> pide (x) init 1.
+  and (u : {(u:float)|globally(u = kp *. error)}) = present(trigger) -> pidu (x) init 0. *)
+
+  and error = present(trigger) -> pide x init 1.
+  and u = present(trigger) -> pidu x init 0.  
+
+  and der x = u init 0.
+
+in x, u, error *)

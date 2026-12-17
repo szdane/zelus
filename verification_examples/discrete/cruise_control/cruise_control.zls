@@ -1,0 +1,392 @@
+(* Cruise control example *)
+
+(* Works *)
+(* Discrete PI numeric with friction *)
+(* let r  : {r  : float | globally(r = 25.)} = 25.
+let dt : {dt : float | globally(dt = 0.1)} = 0.1
+let c  : {c  : float | globally(c = 0.05)} = 0.05  (* friction *)
+let kp : {kp : float | globally(kp = 2.)} = 02.
+let ki : {ki : float | globally(ki = 0.1)} = 0.1
+
+let v0 : {v0 : float | globally(v0 = 0. )} = 0.
+let error0 : {error0 : float | globally(error0 = r -. v0)} = r -. v0
+
+
+let node exec () : {(vx:float)*(vu:float)*(ve:float)*(vi:float)|true} =
+  let rec init vk1 = v0
+  and (vk : {vk:float|globally(vk = last_vk1)}) = last vk1
+
+  and init errork1 = error0
+  and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1
+
+  and init integralk1 = 0.
+  and (integralk : {integralk:float|globally(integralk = last_integralk1)}) = last integralk1
+
+  and (uk : {uk:float|globally(uk = kp *. errork +. ki *. integralk)}) = kp *. errork +. ki *. integralk
+
+  and (vk1 : {vk1:float|globally(vk1 = vk +. (uk -. c *. vk) *. dt)}) = vk +. (uk -. c *. vk) *. dt
+
+  and (errork1 : {errork1:float|globally(errork1 = r -. vk1)}) = r -. vk1
+
+  and (integralk1 : {integralk1:float|globally(integralk1 = integralk +. errork1 *. dt)}) = integralk +. errork1 *. dt
+
+  and (en0 : {en0 : float | globally(en0 = 1. *. error0 *. error0 +. 0.1 *. (c *. r /. ki) *. (c *. r /. ki))}) = 1. *. error0 *. error0 +. 0.1 *. (c *. r /. ki) *. (c *. r /. ki) (* 640.625 *)
+  and init energyk1 = en0
+  and (energyk : {energyk:float|globally(energyk = last_energyk1)}) = last energyk1
+
+  and (energykv2 : {energykv2:float|globally(energykv2 = energyk && energykv2 = errork *. errork +. 0.1 *. (integralk -. c *. r /. ki) *. (integralk -. c *. r /. ki))}) = errork *. errork +. 0.1 *. (integralk -. c *. r /. ki) *. (integralk -. c *. r /. ki)
+
+  and (energyk1 : {energyk1:float|globally((energyk1 = 1. *. errork1 *. errork1 +. 0.1 *. (integralk1 -. c *. r /. ki) *. (integralk1 -. c *. r /. ki)) && (energyk1 <= en0))}) = 1. *. errork1 *. errork1 +. 0.1 *. (integralk1 -. c *. r /. ki) *. (integralk1 -. c *. r /. ki)
+
+  and (errorkkbound : {errorkkbound:float|globally(0. -. en0 <= errorkkbound && errorkkbound <= en0)}) = errork *. errork
+
+  and (istar : {istar : float | globally(istar = c *. r /. ki)}) = c *. r /. ki
+
+  and (bnd : {bnd : float | globally(bnd = (en0 /. 1. +. ((abs_float(error0) +. ((1. +. 0.1 /. 1.) /. 2.) *. abs_float(istar) +. 0.1)) ** 2.) /. (2. *. (abs_float(error0) +. ((1 +. 0.1 /. 1.) /. 2.) *. abs_float(istar) +. 0.1)))}) = (en0 /. 1. +. ((abs_float(error0) +. ((1. +. 0.1 /. 1.) /. 2.) *. abs_float(istar) +. 0.1)) ** 2.) /. (2. *. (abs_float(error0) +. ((1. +. 0.1 /. 1.) /. 2.) *. abs_float(istar) +. 0.1))
+
+  and (vkbound : {vkbound:float|globally(r -. bnd <= vkbound && vkbound <= r +. bnd)}) = vk
+
+in vk, uk, errork, integralk *)
+
+
+(* ########################################################################################################################################################################################################################################################################################### *)
+
+(* Works *)
+(* Discrete PI parametric without friction *)
+(* let r : {r : float |globally(true)} = 25.
+let dt : {dt : float |globally((0.01 < dt))} = 0.1
+let kp : {kp : float |globally((kp *. kp *. dt < 2. *. kp))} = 0.2 *. 1. /. dt
+let ki : {ki : float |globally((0. < ki) && (ki *. dt *. dt < 1) && ((kp *. kp +. ki) *. dt < 2. *. kp))} = (2. *. kp /. dt -. kp *. kp) /. 36.
+
+let v0 : {v0 : float |globally(true)} = 0.
+let error0 : {error0 : float |globally(error0 = r -. v0)} = r -. v0
+
+
+let calc_energyk1v2 ((energyk1:{energyk1:float|globally(energyk1 = alpha *. errork1 *. errork1 +. beta *. integralk1 *. integralk1)}), 
+                     (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                     (beta:{beta:float|globally(beta = ki)}),
+                     (errork1dev:{errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. kp *. dt) *. errork -. ki *. dt *. integralk))}), 
+                     (integralk1dev:{integralk1dev:float|globally((integralk1dev = integralk1) && (integralk1dev = dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk))}), 
+                     (errork1:{errork:float|true}), 
+                     (integralk1:{integralk:float|true}), 
+                     (errork:{errork:float|true}), 
+                     (integralk:{integralk:float|true})) : 
+  {energyk1v2:float|globally((energyk1v2 = energyk1) && (energyk1v2 = alpha *. errork1dev *. errork1dev +. beta *. integralk1dev *. integralk1dev))} =
+  let (energyk1v2 : {energyk1v2:float|globally((energyk1v2 = energyk1) && (energyk1v2 = alpha *. errork1dev *. errork1dev +. beta *. integralk1dev *. integralk1dev))}) = energyk1
+in energyk1v2
+
+
+let calc_energyk1v2p1 ((energyk1v2p1:{energyk1v2p1:float|globally(energyk1v2p1 = alpha *. errork1dev *. errork1dev)}), 
+                       (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                       (errork1dev:{errork1dev:float|globally(errork1dev = (1. -. kp *. dt) *. errork -. ki *. dt *. integralk)}), 
+                       (errork:{errork:float|true}), 
+                       (integralk:{integralk:float|true})) : 
+  {energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk)))} =
+  let rec (energyk1v2p1v2 : {energyk1v2p1v2:float|globally((energyk1v2p1v2 = energyk1v2p1) && (energyk1v2p1v2 = (1. -. ki *. dt *. dt) *. errork1dev *. errork1dev))}) = energyk1v2p1
+  and (energyk1v2p1vf : {energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1v2) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk)))}) = energyk1v2p1v2
+in energyk1v2p1vf
+
+let calc_energyk1v2p2 ((energyk1v2p2:{energyk1v2p2:float|globally(energyk1v2p2 = beta *. integralk1dev *. integralk1dev)}), 
+                       (beta:{beta:float|globally(beta = ki)}),
+                       (integralk1dev:{integralk1dev:float|globally(integralk1dev = dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)}), 
+                       (errork:{errork:float|true}), 
+                       (integralk:{integralk:float|true})) : 
+  {energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2) && (energyk1v2p2vf = ki *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))} =
+  let rec (energyk1v2p2v2 : {energyk1v2p2v2:float|globally((energyk1v2p2v2 = energyk1v2p2) && (energyk1v2p2v2 = ki *. integralk1dev *. integralk1dev))}) = energyk1v2p2
+  and (energyk1v2p2v3 : {energyk1v2p2v3:float|globally((energyk1v2p2v3 = energyk1v2p2v2) && (energyk1v2p2v3 = ki *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. integralk1dev))}) = energyk1v2p2v2
+  and (energyk1v2p2vf : {energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2v3) && (energyk1v2p2vf = ki *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))}) = energyk1v2p2v3
+in energyk1v2p2vf
+
+
+
+let calc_energyk1vf ((energyk1:{energyk1:float|globally(energyk1 = alpha *. errork1 *. errork1 +. beta *. integralk1 *. integralk1)}), 
+                     (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                     (beta:{beta:float|globally(beta = ki)}),
+                     (errork1dev:{errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. kp *. dt) *. errork -. ki *. dt *. integralk))}), 
+                     (integralk1dev:{integralk1dev:float|globally((integralk1dev = integralk1) && (integralk1dev = dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk))}), 
+                     (errork1:{errork1:float|true}), 
+                     (integralk1:{integralk1:float|true}),
+                     (errork:{errork:float|true}), 
+                     (integralk:{integralk:float|true})) : 
+  {energyk1vf:float|globally((energyk1vf = energyk1) && (energyk1vf = (1. -. kp *. dt) *. (1. -. kp *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. integralk *. integralk))} =
+  let rec (energyk1v2 : {energyk1v2:float|globally((energyk1v2 = energyk1) && (energyk1v2 = alpha *. errork1dev *. errork1dev +. beta *. integralk1dev *. integralk1dev))}) = 
+    calc_energyk1v2(energyk1, alpha, beta, errork1dev, integralk1dev, errork1, integralk1, errork, integralk)
+
+  
+  
+  and (energyk1v2p1 : {energyk1v2p1:float|globally(energyk1v2p1 = alpha *. errork1dev *. errork1dev)}) = alpha *. errork1dev *. errork1dev
+  and (energyk1v2p1vf : {energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk)))}) = 
+    calc_energyk1v2p1(energyk1v2p1, alpha, errork1dev, errork, integralk)
+  and (energyk1v2p2 : {energyk1v2p2:float|globally(energyk1v2p2 = beta *. integralk1dev *. integralk1dev)}) = beta *. integralk1dev *. integralk1dev  
+  and (energyk1v2p2vf : {energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2) && (energyk1v2p2vf = ki *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))}) = 
+    calc_energyk1v2p2(energyk1v2p2, beta, integralk1dev, errork, integralk)
+
+  and (energyk1v3 : {energyk1v3:float|globally((energyk1v3 = energyk1v2) && (energyk1v3 = energyk1v2p1vf +. energyk1v2p2vf))}) = energyk1v2p1vf +. energyk1v2p2vf
+  and (energyk1v4 : {energyk1v4:float|globally((energyk1v4 = energyk1v3) && (energyk1v4 = (1. -. ki *. dt *. dt) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk) *. ((1. -. kp *. dt) *. errork -. ki *. dt *. integralk) +. 
+    ki *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))}) = energyk1v3 
+  and (energyk1vf : {energyk1vf:float|globally((energyk1vf = energyk1v4) && (energyk1vf = (1. -. kp *. dt) *. (1. -. kp *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. integralk *. integralk))}) = energyk1v4
+in energyk1vf
+
+
+let calc_diffenergy ((energyk1vf:{energyk1vf:float|globally((energyk1vf = energyk1) && (energyk1vf = (1. -. kp *. dt) *. (1. -. kp *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. integralk *. integralk))}), 
+                     (energykv2:{energykv2:float|globally((energykv2 = energyk && energykv2 = (1. -. ki *. dt *. dt) *. errork *. errork +. ki *. integralk *. integralk))}),                       
+                     (energyk1:{energyk1:float|true}), 
+                     (energyk:{energyk:float|true}),                    
+                     (errork:{errork:float|true}), 
+                     (integralk:{integralk:float|true})) :                    
+  {diffenergyvf:float|globally((diffenergyvf = energyk1 -. energyk) && (diffenergyvf <= 0.))} =
+  let rec (diffenergyv1 : {diffenergyv1:float|globally((diffenergyv1 = energyk1vf -. energykv2) && (diffenergyv1 = (1. -. kp *. dt) *. (1. -. kp *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. integralk *. integralk -. 
+                      ((1. -. ki *. dt *. dt) *. errork *. errork +. ki *. integralk *. integralk)))}) = energyk1vf -. energykv2
+  and (diffenergyv2 : {diffenergyv2:float|globally((diffenergyv2 = diffenergyv1) && (diffenergyv2 = dt *. ((kp *. kp +. ki) *. dt -. 2. *. kp) *. errork *. errork -. ki *. ki *. dt *. dt *. integralk *. integralk))}) = diffenergyv1
+  and (diffenergyvf : {diffenergyvf:float|globally((diffenergyvf = energyk1 -. energyk) && (diffenergyvf <= 0.))}) = diffenergyv2
+in diffenergyvf
+
+
+
+let node exec () : {(vx:float)*(vu:float)*(ve:float)*(vi:float)|true} =
+  let rec init vk1 = v0
+  and (vk : {vk:float|globally(vk = last_vk1)}) = last vk1
+
+  and init errork1 = error0
+  and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1
+
+  and init integralk1 = 0.
+  and (integralk : {integralk:float|globally(integralk = last_integralk1)}) = last integralk1
+
+  and (uk : {uk:float|globally(uk = kp *. errork +. ki *. integralk)}) = kp *. errork +. ki *. integralk
+
+  and (vk1 : {vk1:float|globally(vk1 = vk +. uk *. dt)}) = vk +. uk *. dt
+  
+  and (errork1 : {errork1:float|globally(errork1 = r -. vk1)}) = r -. vk1
+
+  and (integralk1 : {integralk1:float|globally(integralk1 = integralk +. errork1 *. dt)}) = integralk +. errork1 *. dt
+
+
+
+  and (alpha : {alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}) = 1. -. ki *. dt *. dt
+  and (beta : {beta:float|globally(beta = ki)}) = ki
+  and init energyk1bound = alpha *. error0 ** 2.
+  and (energyk : {energyk:float|globally(energyk = last_energyk1bound)}) = last energyk1bound
+  and (energyk1 : {energyk1:float|globally((energyk1 = alpha *. errork1 *. errork1 +. beta *. integralk1 *. integralk1))}) = alpha *. errork1 *. errork1 +. beta *. integralk1 *. integralk1
+
+  and (energykv2 : {energykv2:float|globally((energykv2 = energyk && energykv2 = (1. -. ki *. dt *. dt) *. errork *. errork +. ki *. integralk *. integralk))}) = energyk
+
+
+  and (errork1dev : {errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. kp *. dt) *. errork -. ki *. dt *. integralk))}) = (1. -. kp *. dt) *. errork -. ki *. dt *. integralk
+  and (integralk1dev : {integralk1dev:float|globally((integralk1dev = integralk1) && (integralk1dev = dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk))}) = dt *. (1. -. kp *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk
+
+  and (energyk1vf : {energyk1vf:float|globally((energyk1vf = energyk1) && (energyk1vf = (1. -. kp *. dt) *. (1. -. kp *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. integralk *. integralk))}) = 
+    calc_energyk1vf(energyk1, alpha, beta, errork1dev, integralk1dev, errork1, integralk1, errork, integralk)
+
+
+  and (diffenergy : {diffenergy:float|globally((diffenergy = energyk1 -. energyk) && (diffenergy <= 0.))}) = 
+    calc_diffenergy(energyk1vf, energykv2, energyk1, energyk, errork, integralk)
+
+  and (energykbound : {energykbound:float|globally((energykbound = energyk) && (energykbound <= alpha *. error0 ** 2.))}) = energyk
+
+  and (energyk1bound : {energyk1bound:float|globally((energyk1bound = energyk1) && (energyk1bound <= alpha *. error0 ** 2.))}) = energyk1
+    
+  and (energykbound2 : {energykbound2:float|globally((energykbound2 <= alpha *. error0 ** 2.))}) = (1. -. ki *. dt *. dt) *. errork *. errork +. ki *. integralk *. integralk
+
+
+  and (vkbound : {vkbound:float|globally((r -. abs_float(error0) <= vkbound) && (vkbound <= r +. abs_float(error0)))}) = vk
+
+in vk, uk, errork, integralk *)
+
+
+(* ########################################################################################################################################################################################################################################################################################### *)
+
+(* Works *)
+(* Discrete PI parametric with friction *)
+let r  : {r  : float | globally(true)} = 25.
+let dt : {dt : float | globally(0.01 < dt)} = 0.1
+
+let c  : {c : float | globally((0. < c) && (c *. dt = 0.005))} = 0.005 /. dt
+
+let kp : {kp : float | globally((0. < kp) && (kp *. dt = 0.2))} = 0.2 /. dt
+
+let ki : {ki : float | globally((0. < ki) && (ki *. dt *. dt < 1.) && (((kp +. c) *. (kp +. c) +. ki) *. dt < 2. *. (kp +. c)))} = (2. *. (kp +. c) /. dt -. (kp +. c) *. (kp +. c)) /. 36.
+
+let v0 : {v0 : float | globally(true)} = 0.
+let error0 : {error0 : float | globally(error0 = r -. v0)} = r -. v0
+
+let alpha : {alpha : float | globally((alpha = 1. -. ki *. dt *. dt))} = 1. -. ki *. dt *. dt
+let beta : {beta:float|globally(beta = ki)} = ki
+
+
+let calc_energyk1v2 ((energyk1:{energyk1:float|globally(energyk1 = alpha *. errork1 *. errork1 +. beta *. integralk1 *. integralk1)}), 
+                     (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                     (beta:{beta:float|globally(beta = ki)}),
+                     (errork1dev:{errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk))}), 
+                     (integralk1dev:{integralk1dev:float|globally((integralk1dev = integralk1) && (integralk1dev = dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk))}), 
+                     (errork1:{errork:float|true}), 
+                     (integralk1:{integralk:float|true}), 
+                     (errork:{errork:float|true}), 
+                     (integralk:{integralk:float|true})) : 
+  {energyk1v2:float|globally((energyk1v2 = energyk1) && (energyk1v2 = alpha *. errork1dev *. errork1dev +. beta *. integralk1dev *. integralk1dev))} =
+  let (energyk1v2 : {energyk1v2:float|globally((energyk1v2 = energyk1) && (energyk1v2 = alpha *. errork1dev *. errork1dev +. beta *. integralk1dev *. integralk1dev))}) = energyk1
+in energyk1v2
+
+
+let calc_energyk1v2p1 ((energyk1v2p1:{energyk1v2p1:float|globally(energyk1v2p1 = alpha *. errork1dev *. errork1dev)}), 
+                       (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                       (errork1dev:{errork1dev:float|globally(errork1dev = (1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk)}), 
+                       (errork:{errork:float|true}), 
+                       (integralk:{integralk:float|true})) : 
+  {energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk)))} =
+  let rec (energyk1v2p1v2 : {energyk1v2p1v2:float|globally((energyk1v2p1v2 = energyk1v2p1) && (energyk1v2p1v2 = (1. -. ki *. dt *. dt) *. errork1dev *. errork1dev))}) = energyk1v2p1
+  and (energyk1v2p1v3 : {energyk1v2p1v3:float|globally((energyk1v2p1v3 = energyk1v2p1v2) && (energyk1v2p1v3 = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk) *. errork1dev))}) = energyk1v2p1v2
+  and (energyk1v2p1vf : {energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1v3) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. integralk)))}) = energyk1v2p1v3
+in energyk1v2p1vf
+
+let calc_energyk1v2p2 ((energyk1v2p2:{energyk1v2p2:float|globally(energyk1v2p2 = beta *. integralk1dev *. integralk1dev)}), 
+                       (beta:{beta:float|globally(beta = ki)}),
+                       (integralk1dev:{integralk1dev:float|globally(integralk1dev = dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)}), 
+                       (errork:{errork:float|true}), 
+                       (integralk:{integralk:float|true})) : 
+  {energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2) && (energyk1v2p2vf = ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))} =
+  let rec (energyk1v2p2v2 : {energyk1v2p2v2:float|globally((energyk1v2p2v2 = energyk1v2p2) && (energyk1v2p2v2 = beta *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. integralk1dev))}) = energyk1v2p2
+  and (energyk1v2p2v3 : {energyk1v2p2v3:float|globally((energyk1v2p2v3 = energyk1v2p2v2) && (energyk1v2p2v3 = beta *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))}) = energyk1v2p2v2
+  and (energyk1v2p2vf : {energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2) && (energyk1v2p2vf = ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. integralk)))}) = energyk1v2p2v3
+in energyk1v2p2vf
+
+
+let calc_energyk1p1_p2 ((energyk1v3:{energyk1v3:float|globally((energyk1v3 = energyk1v2p1vf +. energyk1v2p2vf))}), 
+                        (energyk1v2p1vf:{energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk)))}),
+                        (energyk1v2p2vf:{energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2) && (energyk1v2p2vf = ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk)))}), 
+                        (energyk1v2p1:{energyk1v2p1:float|globally(true)}),
+                        (energyk1v2p2:{energyk1v2p2:float|globally(true)}), 
+                        (errork:{errork:float|true}), 
+                        (jk:{jk:float|true})) : 
+  {energyk1v4:float|globally((energyk1v4 = energyk1v3) && (energyk1v4 = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) +. 
+    ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk)))} =
+  let rec (energyk1v4 : {energyk1v4:float|globally((energyk1v4 = energyk1v3) && (energyk1v4 = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) +. 
+    ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk)))}) = energyk1v3
+in energyk1v4
+
+
+let calc_energyk1vf ((energyk1:{energyk1:float|globally(energyk1 = alpha *. errork1 *. errork1 +. beta *. jk1 *. jk1)}), 
+                     (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                     (beta:{beta:float|globally(beta = ki)}),
+                     (errork1dev:{errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk))}), 
+                     (jk1dev:{jk1dev:float|globally((jk1dev = jk1) && (jk1dev = dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk))}), 
+                     (errork1:{errork1:float|true}), 
+                     (jk1:{jk1:float|true}),
+                     (errork:{errork:float|true}), 
+                     (jk:{jk:float|true})) : 
+  {energyk1vf:float|globally((energyk1vf = energyk1) && (energyk1vf = (1. -. (kp +. c) *. dt) *. (1. -. (kp +. c) *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. jk *. jk))} =
+  let rec (energyk1v2 : {energyk1v2:float|globally((energyk1v2 = energyk1) && (energyk1v2 = alpha *. errork1dev *. errork1dev +. beta *. jk1dev *. jk1dev))}) = 
+    calc_energyk1v2(energyk1, alpha, beta, errork1dev, jk1dev, errork1, jk1, errork, jk)
+  
+  and (energyk1v2p1 : {energyk1v2p1:float|globally(energyk1v2p1 = alpha *. errork1dev *. errork1dev)}) = alpha *. errork1dev *. errork1dev
+  and (energyk1v2p1vf : {energyk1v2p1vf:float|globally((energyk1v2p1vf = energyk1v2p1) && (energyk1v2p1vf = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk)))}) = 
+    calc_energyk1v2p1(energyk1v2p1, alpha, errork1dev, errork, jk)
+  and (energyk1v2p2 : {energyk1v2p2:float|globally(energyk1v2p2 = beta *. jk1dev *. jk1dev)}) = beta *. jk1dev *. jk1dev  
+  and (energyk1v2p2vf : {energyk1v2p2vf:float|globally((energyk1v2p2vf = energyk1v2p2) && (energyk1v2p2vf = ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk)))}) = 
+    calc_energyk1v2p2(energyk1v2p2, beta, jk1dev, errork, jk)
+
+  and (energyk1v3 : {energyk1v3:float|globally((energyk1v3 = energyk1v2) && (energyk1v3 = energyk1v2p1vf +. energyk1v2p2vf))}) = energyk1v2p1vf +. energyk1v2p2vf
+  and (energyk1v4 : {energyk1v4:float|globally((energyk1v4 = energyk1v3) && (energyk1v4 = (1. -. ki *. dt *. dt) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) *. ((1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk) +. 
+    ki *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk) *. (dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk)))}) = calc_energyk1p1_p2(energyk1v3, energyk1v2p1vf, energyk1v2p2vf,energyk1v2p1, energyk1v2p2, errork, jk)
+  and (energyk1vf : {energyk1vf:float|globally((energyk1vf = energyk1v4) && (energyk1vf = (1. -. (kp +. c) *. dt) *. (1. -. (kp +. c) *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. jk *. jk))}) = energyk1v4
+in energyk1vf
+
+
+let calc_diffenergy ((energyk1:{energyk1:float|globally(energyk1 = alpha *. errork1 *. errork1 +. beta *. jk1 *. jk1)}), 
+                     (alpha:{alpha:float|globally(alpha = 1. -. ki *. dt *. dt)}), 
+                     (beta:{beta:float|globally(beta = ki)}),
+                     (errork1dev:{errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk))}), 
+                     (jk1dev:{jk1dev:float|globally((jk1dev = jk1) && (jk1dev = dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk))}), 
+                     (errork1:{errork1:float|true}), 
+                     (jk1:{jk1:float|true}),
+                     (errork:{errork:float|true}), 
+                     (jk:{jk:float|true}),
+                     (energykv2:{energykv2:float|globally((energykv2 = energyk) && (energykv2 = (1. -. ki *. dt *. dt) *. errork *. errork +. ki *. jk *. jk))}),                       
+                     (energyk:{energyk:float|true})) :                    
+  {diffenergyvf:float|globally((diffenergyvf = energyk1 -. energyk) && (diffenergyvf <= 0.))} =
+  let rec (energyk1vf : {energyk1vf:float|globally((energyk1vf = energyk1) && (energyk1vf = (1. -. (kp +. c) *. dt) *. (1. -. (kp +. c) *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. jk *. jk))}) = calc_energyk1vf(energyk1, alpha, beta, errork1dev, jk1dev, errork1, jk1, errork, jk)
+
+    and (diffenergy : {diffenergy:float|globally((diffenergy = energyk1 -. energyk))}) = energyk1vf -. energykv2
+
+  and (diffenergyv1 : {diffenergyv1:float|globally((diffenergyv1 = energyk1vf -. energykv2) && (diffenergyv1 = (1. -. (kp +. c) *. dt) *. (1. -. (kp +. c) *. dt) *. errork *. errork +. ki *. (1. -. ki *. dt *. dt) *. jk *. jk -. 
+                      ((1. -. ki *. dt *. dt) *. errork *. errork +. ki *. jk *. jk)))}) = energyk1vf -. energykv2
+  and (diffenergyv2 : {diffenergyv2:float|globally((diffenergyv2 = diffenergyv1) && (diffenergyv2 = dt *. (((kp +. c) *. (kp +. c) +. ki) *. dt -. 2. *. (kp +. c)) *. errork *. errork -. ki *. ki *. dt *. dt *. jk *. jk))}) = diffenergyv1
+  and (diffenergyv3 : {diffenergyv3:float|globally((diffenergyv3 = diffenergyv1) && (diffenergyv3 <= 0.))}) = diffenergyv1
+  and (diffenergyvf : {diffenergyvf:float|globally((diffenergyvf = energyk1 -. energyk) && (diffenergyvf <= 0.))}) = diffenergyv3
+in diffenergyvf
+
+
+let clac_vkbound ((errorkkbound:{errorkkbound:float|globally(alpha *. errork *. errork <= en0)}), 
+                  (errork:{errork:float|globally(errork = r -. vk)}), 
+                  (istar:{istar:float|globally(istar = c *. r /. ki)}), 
+                  (vk:{vk:float|globally(vk = r -. errork)}),
+                  (bnd:{bnd:float|globally(bnd = (en0 /. alpha +. ((abs_float(error0) +. ((1. +. beta /. alpha) /. 2.) *. abs_float(istar) +. 0.1)) ** 2.) /. (2. *. (abs_float(error0) +. ((1. +. beta /. alpha) /. 2.) *. abs_float(istar) +. 0.1)))}),
+                  (en0:{en0:float|globally(en0 = alpha *. error0 *. error0 +. beta *. istar *. istar)})) :
+  {vkbound:float|globally((r -. bnd <= vk) && (vk <= r +. bnd))} =
+
+  let rec (errorkboundv2 : {errorkboundv2:float|globally((errork *. errork <= bnd *. bnd))}) = errork
+
+
+  and (errorkboundv3 : {errorkboundv2:float|globally((0. -. bnd <= errork) && (errork <= bnd))}) = errork
+
+  and (vkbound : {vkbound:float|globally((r -. bnd <= vk) && (vk <= r +. bnd))}) = vk
+
+in vkbound
+
+
+
+let node exec () : {(vx:float)*(vu:float)*(ve:float)*(vi:float)|true} =
+  let rec init vk1 = v0
+  and (vk : {vk:float|globally(vk = last_vk1)}) = last vk1
+
+  and init errork1 = error0
+  and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1
+
+  and (istar : {istar : float | globally(istar = c *. r /. ki)}) = c *. r /. ki
+  and init jk1 = 0. -. istar
+  and (jk  : {jk:float|globally(jk = last_jk1)}) = last jk1
+
+  and (uk : {uk:float|globally(uk = kp *. errork +. ki *. (jk +. istar))}) = kp *. errork +. ki *. (jk +. istar)
+  and (vk1 : {vk1:float|globally(vk1 = vk +. (uk -. c *. vk) *. dt)}) = vk +. (uk -. c *. vk) *. dt
+  and (errork1 : {errork1:float|globally(errork1 = r -. vk1)}) = r -. vk1
+
+  and (jk1 : {jk1:float|globally(jk1 = jk +. errork1 *. dt)}) = jk +. errork1 *. dt
+
+  and (errork1dev : {errork1dev:float|globally((errork1dev = errork1) && (errork1dev = (1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk))}) = (1. -. (kp +. c) *. dt) *. errork -. ki *. dt *. jk
+  and (jk1dev : {jk1dev:float|globally((jk1dev = jk1) && (jk1dev = dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk))}) = dt *. (1. -. (kp +. c) *. dt) *. errork +. (1. -. ki *. dt *. dt) *. jk
+
+  and (en0 : {en0 : float | globally(en0 = alpha *. error0 *. error0 +. beta *. istar *. istar)}) = alpha *. error0 *. error0 +. beta *. istar *. istar
+  and (bnd : {bnd : float | globally(bnd = (en0 /. alpha +. ((abs_float(error0) +. ((1. +. beta /. alpha) /. 2.) *. abs_float(istar) +. 0.1)) ** 2.) /. (2. *. (abs_float(error0) +. ((1 +. beta /. alpha) /. 2.) *. abs_float(istar) +. 0.1)))}) = (en0 /. alpha +. ((abs_float(error0) +. ((1. +. beta /. alpha) /. 2.) *. abs_float(istar) +. 0.1)) ** 2.) /. (2. *. (abs_float(error0) +. ((1. +. beta /. alpha) /. 2.) *. abs_float(istar) +. 0.1))
+  and init energyk1bound = en0
+  and (energyk : {energyk:float|globally(energyk = last_energyk1bound)}) = last energyk1bound 
+  and (energyk1 : {energyk1:float|globally(energyk1 = alpha *. errork1 *. errork1 +. beta *. jk1 *. jk1)}) = alpha *. errork1 *. errork1 +. beta *. jk1 *. jk1
+
+  and (energykv2 : {energykv2:float|globally((energykv2 = energyk) && (energykv2 = (1. -. ki *. dt *. dt) *. errork *. errork +. ki *. jk *. jk))}) = energyk
+
+
+  and (diffenergy : {diffenergy:float|globally((diffenergy = energyk1 -. energyk) && (diffenergy <= 0.))}) = calc_diffenergy(energyk1, alpha, beta, errork1dev, jk1dev, errork1, jk1, errork, jk, energykv2, energyk)
+
+  and (energyk1bound : {energyk1bound:float|globally((energyk1bound = energyk1) && (energyk1bound <= en0))}) = energyk1
+
+  and (errorkkbound : {errorkkbound:float|globally(alpha *. errork *. errork <= en0)}) = errork
+
+  and (vkbound : {vkbound:float|globally((r -. bnd <= vk) && (vk <= r +. bnd))}) = clac_vkbound (errorkkbound, errork, istar, vk, bnd, en0)
+
+in vk, uk, errork, jk
+
+
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let vk, uk, errork, integralk = exec () in
+        print_float vk;
+        print_string ",";
+        print_float uk;
+        print_string ",";
+        print_float errork;
+        print_string ",";
+        print_float integralk;        
+        print_newline ()
+    )
+  else ()

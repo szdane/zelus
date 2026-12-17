@@ -754,10 +754,9 @@ let hybrid main () =
 
 
 
-(* Test bug induction *)
+(* Test bug induction (fixed) *)
 
-
-let node exec () : {(vx:float)|true} =
+(* let node exec () : {(vx:float)|true} =
   let rec init b = 100.
   and (a : {a:float|globally(a = last_b)}) = last b
   and (b : {b:float|globally(b <= 0.)}) = a -. 1.
@@ -768,4 +767,59 @@ let hybrid main () =
     let rec trigger = (period (0.1)) in
         present (trigger) -> (let x = exec () in
         print_float x;
+        print_newline ())  else () *)
+
+
+(* Test counter *)
+
+(* let node exec () : {(vx:float)|true} =
+  let rec init xk = 0.
+  and (xk : {xk:float|globally(xk >= 0.)}) = last xk +. 1.
+  and init k = 0.
+  and (k : {k:float|globally(k = last_k +. 1.)}) = last k +. 1.
+
+  and (test : {test:float|globally((k >= 5.) && (test >= 4.))}) = xk
+
+in k
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let x = exec () in
+        print_float x;
+        print_newline ())  else () *)
+
+
+
+let node exec () : {(vx:float)|true} =
+  let rec init xk1 = 0.
+  and (xk : {xk:float|globally(xk = last_xk1 && xk >= 1.)}) = last xk1
+  and (xk1 : {xk1:float|globally(xk1 = xk +. 1. && xk1 >= 2.)}) = xk +. 1.
+
+
+in xk
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let x = exec () in
+        print_float x;
         print_newline ())  else ()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

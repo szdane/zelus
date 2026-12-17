@@ -18,7 +18,7 @@ let hybrid cruise_control () : {r:float | globally (r < obstacle)} = position wh
       | up (-. speed) ->
       ((last position, last speed, 0.0) : {(p:float) * (s:float) * (a:float) |
         a = 0.0 && s = 0.0 && p +. 2.5 *. s *. s +. margin <= obstacle})
-
+        
 let hybrid main () = () where
   rec position = cruise_control ()
   and trigger = period (0.1)

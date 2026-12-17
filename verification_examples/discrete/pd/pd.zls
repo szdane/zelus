@@ -1,0 +1,156 @@
+(* PD discrete simple sys *)
+
+(* let r : {r : float |globally(v = 1.)} = 1.
+
+let dt : {dt : float |globally(dt = 0.1)} = 0.1
+
+let kp : {kp : float |globally(kp = 2.)} = 2.
+let kd : {kd : float |globally(kd = 0.5)} = 0.5 *)
+
+
+
+(* let node exec () : {(vx:float)*(vu:float)*(ve:float)*(vd:float)|true} =
+  let rec init xk1 = 0.
+  and (xk : {xk:float|globally(xk = last_xk1)}) = last xk1
+
+  and init errork1 = r
+  and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1
+
+  and init derivativek1 = 0.
+  and (derivativek : {derivativek:float|globally(derivativek = last_derivativek1)}) = last derivativek1
+
+  and (uk : {uk:float|globally(uk = kp *. errork -. kd *. derivativek)}) = kp *. errork -. kd *. derivativek
+  
+  and (xk1 : {xk1:float |globally(xk1 = xk +. uk *. dt)}) = xk +. uk *. dt
+
+  and (errork1 : {errork1:float|globally(errork1 = r -. xk1)}) = r -. xk1
+
+  and (derivativek1 : {derivativek1:float|globally(derivativek1 = (errork1 -. errork) /. dt)}) = (errork1 -. errork) /. dt
+
+
+
+
+  and init energyk1 = r ** 2.
+  and (energyk : {energyk:float|globally(true)}) = last energyk1
+
+  and (energyk1 : {energyk1:float|globally((energyk1 = errork1 *. errork1 +. 0.04 *. derivativek1 *. derivativek1) && (energyk1 <= 1.))}) = 
+  errork1 *. errork1 +. 0.04 *. derivativek1 *. derivativek1
+  
+  and (xkbound : {xkbound:float|globally(r -. r <= xkbound && xkbound <= r +. r)}) = xk
+
+
+in xk, uk, errork, derivativek
+
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let xk, uk, errork, derivativek = exec () in
+
+        print_float xk;
+        print_string ",";
+        print_float uk;
+        print_string ",";
+        print_float errork;
+        print_string ",";
+        print_float derivativek;        
+        print_newline ()
+    )
+  else () *)
+
+  
+
+
+
+
+
+
+
+
+
+(* PD discrete simple sys workspace for tighter bounds *)
+
+let r : {v : float |globally(v = 1.)} = 1.
+
+let kp : {v : float |globally(v = 2.)} = 2.
+let kd : {v : float |globally(v = 0.5)} = 0.5
+
+let dt : {v : float |globally(v = 0.1)} = 0.1
+
+let x0 : {v : float |globally(v = 0.)} = 0.
+let x1 : {v : float |globally(v = 0.2)} = 0.2
+let x2 : {v : float |globally(v = 0.46)} = 0.46
+let x3 : {v : float |globally(v = 0.698)} = 0.698
+let x4 : {v : float |globally(v = 0.8774)} = 0.8774
+
+
+let node exec () : {(vx:float)*(vu:float)*(ve:float)*(vd:float)|true} =
+let rec init xk1 = x0
+  and init xk2 = x1
+  and init xk3 = x2
+  and init xk4 = x3
+  and init xk5 = x4
+
+  and init errork1 = 1.
+  and init errork2 = 0.8
+  and init errork3 = 0.54
+  and init errork4 = 0.302
+  and init errork5 = 0.1226
+
+  and init derivativek1 = 0.
+  and init derivativek2 = -2.
+  and init derivativek3 = -2.6
+  and init derivativek4 = -2.38
+  and init derivativek5 = -1.794
+
+  and (xk : {xk:float|globally(xk = last_xk1)}) = last xk1
+
+  and (errork : {errork:float|globally(errork = last_errork1)}) = last errork1
+
+  and (derivativek : {derivativek:float|globally(derivativek = last_derivativek1)}) = last derivativek1
+
+  and (uk : {uk:float|globally(uk = kp *. errork -. kd *. derivativek)}) = kp *. errork -. kd *. derivativek
+
+  and (xk1 : {xk1:float |globally(xk1 = last_xk2)}) = last xk2
+  and (errork1 : {errork1:float|globally(errork1 = last_errork2)}) = last errork2
+  and (derivativek1 : {derivativek1:float|globally(derivativek1 = last_derivativek2)}) = last derivativek2
+
+  and (xk2 : {xk2:float |globally(xk2 = last_xk3)}) = last xk3
+  and (errork2 : {errork2:float|globally(errork2 = last_errork3)}) = last errork3
+  and (derivativek2 : {derivativek2:float|globally(derivativek2 = last_derivativek3)}) = last derivativek3
+
+  and (xk3 : {xk3:float |globally(xk3 = last_xk4)}) = last xk4
+  and (errork3 : {errork3:float|globally(errork3 = last_errork4)}) = last errork4
+  and (derivativek3 : {derivativek3:float|globally(derivativek3 = last_derivativek4)}) = last derivativek4
+
+  and (xk4 : {xk4:float |globally(xk4 = last_xk5)}) = last xk5
+  and (errork4 : {errork4:float|globally(errork4 = last_errork5)}) = last errork5
+  and (derivativek4 : {derivativek4:float|globally(derivativek4 = last_derivativek5)}) = last derivativek5
+
+  and (xk5 : {xk5:float |globally(xk5 = xk4 +. uk *. dt)}) = xk4 +. uk *. dt
+  and (errork5 : {errork5:float|globally(errork5 = r -. xk5)}) = r -. xk5
+  and (derivativek5 : {derivativek5:float|globally(derivativek5 = (errork5 -. errork4) /. dt)}) = (errork5 -. errork4) /. dt
+
+
+and (induction : {induction:float|globally((0. <= xk) && (xk <= 2.) &&
+                                           (0. <= xk1) && (xk1 <= 2.) &&
+                                           (0. <= xk2) && (xk2 <= 2.) &&
+                                           (0. <= xk3) && (xk3 <= 2.) &&
+                                           (0. <= xk4) && (xk4 <= 2.))}) = 0.
+
+
+in xk, uk, errork, derivativek
+
+let hybrid main () =
+    let rec trigger = (period (0.1)) in
+        present (trigger) -> (let xk, uk, errork, derivativek = exec () in
+
+        print_float xk;
+        print_string ",";
+        print_float uk;
+        print_string ",";
+        print_float errork;
+        print_string ",";
+        print_float derivativek;        
+        print_newline ()
+    )
+  else ()
