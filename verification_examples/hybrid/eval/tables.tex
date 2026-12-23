@@ -1,0 +1,60 @@
+% Requires \usepackage{amssymb} (for \checkmark) and \usepackage{booktabs}.
+% Generated from eval/results/summary.csv and eval/results/regression.csv.
+\begin{table*}[t]
+\centering
+\caption{Refinement type checking of the motivating examples. \checkmark: rule
+used and required for the proof (removing it makes checking fail);
+$\circ$: rule exercised by the checker but not required; --: not used.
+VCs: solver queries issued for \textsc{T-Der-Fin} / all refinement queries of
+the program; in brackets, additional Darboux cofactor-candidate queries
+(accepted/issued). Time: wall time of the refinement pass (VC generation and
+all solver calls), mean $\pm$ standard deviation over 30 runs after 5 warm-up runs.}
+\label{tab:examples}
+\small
+\begin{tabular}{@{}lcccccr@{}}
+\toprule
+Example & Active Domain & Differential Invariants & Differential Cuts & Darboux Invariants & Verification Conditions & Time (ms) \\
+\midrule
+Water Tank                         & \checkmark & $\circ$    & $\circ$    & --         & 8 / 10           & $508 \pm 12$ \\
+Event-Triggered Automatic Braking  & \checkmark & \checkmark & \checkmark & --         & 11 / 25 [0/4]    & $15\,810 \pm 87$ \\
+Proportional Controller            & --         & $\circ$    & $\circ$    & \checkmark & 4 / 16 [2/2]     & $959 \pm 8$ \\
+Sawtooth Function$^{\dagger}$      & \checkmark & --         & --         & --         & 6 / 8            & $208 \pm 6$ \\
+Bouncing Ball                      & \checkmark & \checkmark & $\circ$    & --         & 8 / 12           & $2\,542 \pm 12$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^{\dagger}$Decreasing sawtooth of Appendix~D.1, whose reset value is the
+stateful stream $x_r = -2\ \mathtt{fby}\ (x_r - 1)$ with
+$x_r : \{v \mid \Box(v \le -2)\}$; two of its six \textsc{T-Der-Fin} queries are the
+\textsc{T-Fby} base and step obligations for $x_r$. With $\psi = \Box\top$ the
+flow obligations are trivial, so safety follows from the active domain alone.
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Hybrid regression suite. Each test is counted in exactly one
+category. An invalid program counts as correct only if the refinement checker
+rejects it with the expected premise or diagnostic.}
+\label{tab:regression}
+\small
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Test Category & Tests & Expected Outcome & Correct \\
+\midrule
+Valid hybrid programs            & 20 & accepted                   & 20 \\
+Unsafe initializers              &  5 & rejected (T1-establish)    &  5 \\
+Unsafe resets                    &  8 & rejected (T2-establish)    &  8 \\
+Invalid Darboux cofactors        &  3 & rejected (T1-flow)         &  3 \\
+Circular invariant reasoning     &  4 & rejected (T1-flow)         &  4 \\
+Invalid differential invariants  &  2 & rejected (T1/T2-flow)      &  2 \\
+Inactive zero-crossing guards    &  3 & rejected (bridge/flow)     &  3 \\
+Insufficient auxiliary invariant &  3 & rejected (bridge)          &  3 \\
+Invalid reset streams (\texttt{fby}) & 2 & rejected (stream base/step) & 2 \\
+Unsafe return (T3)               &  2 & rejected (return check)    &  2 \\
+Unsupported or ill-formed annotation & 11 & rejected (well-formedness) & 11 \\
+\midrule
+Total                            & 63 &                            & 63 \\
+\bottomrule
+\end{tabular}
+\end{table}

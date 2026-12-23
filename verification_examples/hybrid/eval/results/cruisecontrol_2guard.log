@@ -1,0 +1,1260 @@
+compiling cruisecontrol_2guard
+ide: IDENT: brake
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: k_brake
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: initial_distance
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: initial_speed
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: max_speed
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: margin
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: security_distance
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: lead_speed
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Erefinementdecl
+ide: IDENT: exec
+ide: IDENT: distance
+ide: IDENT: speed
+ide: IDENT: acceleration
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: d:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: s:type_expression
+label_type star list
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: a:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: security_distance
+ext_ident: ide: security_distance
+Desc var
+Simple expression
+ide: IDENT: d
+ext_ident: ide: d
+Desc var
+Simple expression
+ide: IDENT: k_brake
+ext_ident: ide: k_brake
+Desc var
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+expression: INFIX0: e1 <= e2
+Desc seq expression
+new-syntax refinement tuple
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+ide: IDENT: speed
+ext_ident: ide: speed
+Desc var
+Simple expression
+ide: IDENT: acceleration
+ext_ident: ide: acceleration
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+Simple expression
+ide: IDENT: initial_distance
+ext_ident: ide: initial_distance
+Desc var
+Simple expression
+ide: IDENT: initial_speed
+ext_ident: ide: initial_speed
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: d:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: s:type_expression
+label_type star list
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: a:type_expression
+Desc const
+Simple expression
+new-syntax refinement tuple
+Desc type constraint
+Simple expression
+ide: IDENT: distance
+ext_ident: ide: distance
+Desc var
+Simple expression
+ide: IDENT: k_brake
+ext_ident: ide: k_brake
+Desc var
+Simple expression
+ide: IDENT: speed
+ext_ident: ide: speed
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: speed
+ext_ident: ide: speed
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: security_distance
+ext_ident: ide: security_distance
+Desc var
+Simple expression
+Desc seq expression
+ide: IDENT: distance
+Desc last
+Simple expression
+ide: IDENT: speed
+Desc last
+Simple expression
+ide: IDENT: brake
+ext_ident: ide: brake
+Desc var
+Simple expression
+Desc Tuple
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: d:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: s:type_expression
+label_type star list
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: a:type_expression
+ide: IDENT: a
+ext_ident: ide: a
+Desc var
+Simple expression
+ide: IDENT: brake
+ext_ident: ide: brake
+Desc var
+Simple expression
+ide: IDENT: security_distance
+ext_ident: ide: security_distance
+Desc var
+Simple expression
+ide: IDENT: d
+ext_ident: ide: d
+Desc var
+Simple expression
+ide: IDENT: k_brake
+ext_ident: ide: k_brake
+Desc var
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+expression: INFIX0: e1 <= e2
+expression_desc: e1 && e2
+new-syntax refinement tuple
+Desc type constraint
+Simple expression
+ide: IDENT: speed
+ext_ident: ide: speed
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+ide: IDENT: distance
+Desc last
+Simple expression
+ide: IDENT: speed
+Desc last
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: d:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: s:type_expression
+label_type star list
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: a:type_expression
+ide: IDENT: a
+ext_ident: ide: a
+Desc var
+Simple expression
+Desc const
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+expression_desc: e1 && e2
+ide: IDENT: security_distance
+ext_ident: ide: security_distance
+Desc var
+Simple expression
+ide: IDENT: d
+ext_ident: ide: d
+Desc var
+Simple expression
+ide: IDENT: k_brake
+ext_ident: ide: k_brake
+Desc var
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: s
+ext_ident: ide: s
+Desc var
+Simple expression
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+Simple expression
+Desc seq expression
+Simple expression
+expression: INFIX0: e1 <= e2
+expression_desc: e1 && e2
+new-syntax refinement tuple
+Desc type constraint
+Simple expression
+ide: IDENT: distance
+ext_ident: ide: distance
+Desc var
+Simple expression
+ide: IDENT: speed
+ext_ident: ide: speed
+Desc var
+Simple expression
+ide: IDENT: acceleration
+ext_ident: ide: acceleration
+Desc var
+Simple expression
+ide: IDENT: acceleration
+ext_ident: ide: acceleration
+Desc var
+Simple expression
+Tuple
+Kinded non-refinement function exec 
+ ide: IDENT: main
+ide: IDENT: trigger
+simple_pattern: ide
+Desc const
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: distance
+simple_pattern: ide
+ide: IDENT: speed
+simple_pattern: ide
+ide: IDENT: acceleration
+simple_pattern: ide
+ide: IDENT: lead_speed
+simple_pattern: ide
+ide: IDENT: exec
+ext_ident: ide: exec
+Desc var
+Desc void
+ide: IDENT: trigger
+ext_ident: ide: trigger
+Desc var
+ide: IDENT: print_float
+ext_ident: ide: print_float
+Desc var
+ide: IDENT: distance
+ext_ident: ide: distance
+Desc var
+ide: IDENT: print_string
+ext_ident: ide: print_string
+Desc var
+Desc const
+ide: IDENT: print_float
+ext_ident: ide: print_float
+Desc var
+ide: IDENT: speed
+ext_ident: ide: speed
+Desc var
+ide: IDENT: print_string
+ext_ident: ide: print_string
+Desc var
+Desc const
+ide: IDENT: print_float
+ext_ident: ide: print_float
+Desc var
+ide: IDENT: acceleration
+ext_ident: ide: acceleration
+Desc var
+ide: IDENT: print_string
+ext_ident: ide: print_string
+Desc var
+Desc const
+ide: IDENT: print_float
+ext_ident: ide: print_float
+Desc var
+ide: IDENT: lead_speed
+ext_ident: ide: lead_speed
+Desc var
+ide: IDENT: print_newline
+ext_ident: ide: print_newline
+Desc var
+Desc void
+Desc seq expression
+Simple expression
+Desc void
+Simple expression
+Kinded non-refinement function main 
+ [DEBUG] : id brake
+
+
+[1;36m>>> [CHECKING] brake[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+
+constraint:
+  env [0;1;2;3]
+  lhs {v:real | (v = -4.0)}
+  rhs {v:real | (v = -4.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  brake (0.02s)[0m
+
+[DEBUG] : id k_brake
+
+
+[1;36m>>> [CHECKING] k_brake[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 6 brake : {v:real | (v = -4.0)}
+
+constraint:
+  env [0;1;2;3;6]
+  lhs {v:real | (v = 0.125)}
+  rhs {v:real | (v = 0.125)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  k_brake (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] k_brake[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 7 brake : {v:real | (v = -4.0)}
+
+constraint:
+  env [0;1;2;3;7]
+  lhs {v:real | (v = 0.125)}
+  rhs {v:real | (v = 0.125)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  k_brake (0.02s)[0m
+
+[DEBUG] : id initial_distance
+
+
+[1;36m>>> [CHECKING] initial_distance[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 8 brake : {v:real | (v = -4.0)}
+bind 9 k_brake : {v:real | (v = 0.125)}
+
+constraint:
+  env [0;1;2;3;8;9]
+  lhs {v:real | (v = 60.0)}
+  rhs {v:real | (v = 60.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  initial_distance (0.03s)[0m
+
+
+
+[1;36m>>> [CHECKING] initial_distance[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 10 brake : {v:real | (v = -4.0)}
+bind 11 k_brake : {v:real | (v = 0.125)}
+
+constraint:
+  env [0;1;2;3;10;11]
+  lhs {v:real | (v = 60.0)}
+  rhs {v:real | (v = 60.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  initial_distance (0.02s)[0m
+
+[DEBUG] : id initial_speed
+
+
+[1;36m>>> [CHECKING] initial_speed[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 12 brake : {v:real | (v = -4.0)}
+bind 13 initial_distance : {v:real | (v = 60.0)}
+bind 14 k_brake : {v:real | (v = 0.125)}
+
+constraint:
+  env [0;1;2;3;12;13;14]
+  lhs {v:real | (v = 20.0)}
+  rhs {v:real | (v = 20.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  initial_speed (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] initial_speed[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 15 brake : {v:real | (v = -4.0)}
+bind 16 initial_distance : {v:real | (v = 60.0)}
+bind 17 k_brake : {v:real | (v = 0.125)}
+
+constraint:
+  env [0;1;2;3;15;16;17]
+  lhs {v:real | (v = 20.0)}
+  rhs {v:real | (v = 20.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  initial_speed (0.02s)[0m
+
+[DEBUG] : id max_speed
+
+
+[1;36m>>> [CHECKING] max_speed[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 18 brake : {v:real | (v = -4.0)}
+bind 19 initial_distance : {v:real | (v = 60.0)}
+bind 20 initial_speed : {v:real | (v = 20.0)}
+bind 21 k_brake : {v:real | (v = 0.125)}
+
+constraint:
+  env [0;1;2;3;18;19;20;21]
+  lhs {v:real | (v = 35.0)}
+  rhs {v:real | (v = 35.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  max_speed (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] max_speed[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 22 brake : {v:real | (v = -4.0)}
+bind 23 initial_distance : {v:real | (v = 60.0)}
+bind 24 initial_speed : {v:real | (v = 20.0)}
+bind 25 k_brake : {v:real | (v = 0.125)}
+
+constraint:
+  env [0;1;2;3;22;23;24;25]
+  lhs {v:real | (v = 35.0)}
+  rhs {v:real | (v = 35.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  max_speed (0.02s)[0m
+
+[DEBUG] : id margin
+
+
+[1;36m>>> [CHECKING] margin[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 26 brake : {v:real | (v = -4.0)}
+bind 27 initial_distance : {v:real | (v = 60.0)}
+bind 28 initial_speed : {v:real | (v = 20.0)}
+bind 29 k_brake : {v:real | (v = 0.125)}
+bind 30 max_speed : {v:real | (v = 35.0)}
+
+constraint:
+  env [0;1;2;3;26;27;28;29;30]
+  lhs {v:real | (v = 1.0)}
+  rhs {v:real | (v = 1.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  margin (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] margin[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 31 brake : {v:real | (v = -4.0)}
+bind 32 initial_distance : {v:real | (v = 60.0)}
+bind 33 initial_speed : {v:real | (v = 20.0)}
+bind 34 k_brake : {v:real | (v = 0.125)}
+bind 35 max_speed : {v:real | (v = 35.0)}
+
+constraint:
+  env [0;1;2;3;31;32;33;34;35]
+  lhs {v:real | (v = 1.0)}
+  rhs {v:real | (v = 1.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  margin (0.02s)[0m
+
+[DEBUG] : id security_distance
+
+
+[1;36m>>> [CHECKING] security_distance[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 36 brake : {v:real | (v = -4.0)}
+bind 37 initial_distance : {v:real | (v = 60.0)}
+bind 38 initial_speed : {v:real | (v = 20.0)}
+bind 39 k_brake : {v:real | (v = 0.125)}
+bind 40 margin : {v:real | (v = 1.0)}
+bind 41 max_speed : {v:real | (v = 35.0)}
+
+constraint:
+  env [0;1;2;3;36;37;38;39;40;41]
+  lhs {v:real | (v = 20.0)}
+  rhs {v:real | (v = 20.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  security_distance (0.02s)[0m
+
+[DEBUG] : id lead_speed
+
+
+[1;36m>>> [CHECKING] lead_speed[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 42 brake : {v:real | (v = -4.0)}
+bind 43 initial_distance : {v:real | (v = 60.0)}
+bind 44 initial_speed : {v:real | (v = 20.0)}
+bind 45 k_brake : {v:real | (v = 0.125)}
+bind 46 margin : {v:real | (v = 1.0)}
+bind 47 max_speed : {v:real | (v = 35.0)}
+bind 48 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;42;43;44;45;46;47;48]
+  lhs {v:real | (v = 25.0)}
+  rhs {v:real | (v = 25.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  lead_speed (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] lead_speed[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 49 brake : {v:real | (v = -4.0)}
+bind 50 initial_distance : {v:real | (v = 60.0)}
+bind 51 initial_speed : {v:real | (v = 20.0)}
+bind 52 k_brake : {v:real | (v = 0.125)}
+bind 53 margin : {v:real | (v = 1.0)}
+bind 54 max_speed : {v:real | (v = 35.0)}
+bind 55 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;49;50;51;52;53;54;55]
+  lhs {v:real | (v = 25.0)}
+  rhs {v:real | (v = 25.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  lead_speed (0.02s)[0m
+
+[DEBUG] : Efundecl exec
+
+[DEBUG] : # of Arguments: 1
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T1-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 56 hybrid_goal_10 : {v:bool | (v = ((security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))) && true))}
+bind 57 hybrid_pre_1 : {v:real | true}
+bind 58 hybrid_pre_2 : {v:real | true}
+bind 59 hybrid_pre_3 : {v:real | true}
+bind 60 hybrid_start_4 : {v:real | true}
+bind 61 hybrid_start_5 : {v:real | true}
+bind 62 hybrid_start_6 : {v:real | true}
+bind 63 hybrid_flow_7 : {v:real | true}
+bind 64 hybrid_flow_8 : {v:real | true}
+bind 65 hybrid_flow_9 : {v:real | true}
+bind 66 brake : {v:real | (v = -4.0)}
+bind 67 initial_distance : {v:real | (v = 60.0)}
+bind 68 initial_speed : {v:real | (v = 20.0)}
+bind 69 k_brake : {v:real | (v = 0.125)}
+bind 70 lead_speed : {v:real | (v = 25.0)}
+bind 71 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;56;57;58;59;60;61;62;63;64;65;66;67;68;69;70;71]
+  lhs {v:real | (((true && (hybrid_start_4 = initial_distance)) && (hybrid_start_5 = initial_speed)) && (hybrid_start_6 = 4.0))}
+  rhs {v:real | (hybrid_goal_10 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T1-establish (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T1-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 72 hybrid_goal_11 : {v:bool | (v = (security_distance <= (hybrid_flow_7 - ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed)))))}
+bind 73 hybrid_pre_1 : {v:real | true}
+bind 74 hybrid_pre_2 : {v:real | true}
+bind 75 hybrid_pre_3 : {v:real | true}
+bind 76 hybrid_start_4 : {v:real | true}
+bind 77 hybrid_start_5 : {v:real | true}
+bind 78 hybrid_start_6 : {v:real | true}
+bind 79 hybrid_flow_7 : {v:real | true}
+bind 80 hybrid_flow_8 : {v:real | true}
+bind 81 hybrid_flow_9 : {v:real | true}
+bind 82 brake : {v:real | (v = -4.0)}
+bind 83 initial_distance : {v:real | (v = 60.0)}
+bind 84 initial_speed : {v:real | (v = 20.0)}
+bind 85 k_brake : {v:real | (v = 0.125)}
+bind 86 lead_speed : {v:real | (v = 25.0)}
+bind 87 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;72;73;74;75;76;77;78;79;80;81;82;83;84;85;86;87]
+  lhs {v:real | (((((true && (hybrid_start_4 = initial_distance)) && (hybrid_start_5 = initial_speed)) && (hybrid_start_6 = 4.0)) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && true)}
+  rhs {v:real | (hybrid_goal_11 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T1-bridge (0.66s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-1-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 88 hybrid_goal_12 : {v:bool | (v = ((security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))) && ((hybrid_start_6 = brake) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))))}
+bind 89 hybrid_pre_1 : {v:real | true}
+bind 90 hybrid_pre_2 : {v:real | true}
+bind 91 hybrid_pre_3 : {v:real | true}
+bind 92 hybrid_start_4 : {v:real | true}
+bind 93 hybrid_start_5 : {v:real | true}
+bind 94 hybrid_start_6 : {v:real | true}
+bind 95 hybrid_flow_7 : {v:real | true}
+bind 96 hybrid_flow_8 : {v:real | true}
+bind 97 hybrid_flow_9 : {v:real | true}
+bind 98 brake : {v:real | (v = -4.0)}
+bind 99 initial_distance : {v:real | (v = 60.0)}
+bind 100 initial_speed : {v:real | (v = 20.0)}
+bind 101 k_brake : {v:real | (v = 0.125)}
+bind 102 lead_speed : {v:real | (v = 25.0)}
+bind 103 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103]
+  lhs {v:real | ((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && ((((0.0 - hybrid_pre_1) + ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed))) + security_distance) = 0.0)) && (((0.0 - (lead_speed - hybrid_pre_2)) + (((k_brake * hybrid_pre_3) * (hybrid_pre_2 - lead_speed)) + ((k_brake * (hybrid_pre_2 - lead_speed)) * hybrid_pre_3))) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = brake))}
+  rhs {v:real | (hybrid_goal_12 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-1-establish (0.25s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-1-flow-1[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 104 hybrid_goal_13 : {v:bool | (v = (0.0 = 0.0))}
+bind 105 hybrid_pre_1 : {v:real | true}
+bind 106 hybrid_pre_2 : {v:real | true}
+bind 107 hybrid_pre_3 : {v:real | true}
+bind 108 hybrid_start_4 : {v:real | true}
+bind 109 hybrid_start_5 : {v:real | true}
+bind 110 hybrid_start_6 : {v:real | true}
+bind 111 hybrid_flow_7 : {v:real | true}
+bind 112 hybrid_flow_8 : {v:real | true}
+bind 113 hybrid_flow_9 : {v:real | true}
+bind 114 brake : {v:real | (v = -4.0)}
+bind 115 initial_distance : {v:real | (v = 60.0)}
+bind 116 initial_speed : {v:real | (v = 20.0)}
+bind 117 k_brake : {v:real | (v = 0.125)}
+bind 118 lead_speed : {v:real | (v = 25.0)}
+bind 119 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118;119]
+  lhs {v:real | (((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && ((((0.0 - hybrid_pre_1) + ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed))) + security_distance) = 0.0)) && (((0.0 - (lead_speed - hybrid_pre_2)) + (((k_brake * hybrid_pre_3) * (hybrid_pre_2 - lead_speed)) + ((k_brake * (hybrid_pre_2 - lead_speed)) * hybrid_pre_3))) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = brake)) && ((hybrid_start_6 = brake) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && true)}
+  rhs {v:real | (hybrid_goal_13 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-1-flow-1 (2.28s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-1-flow-2[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 120 hybrid_goal_14 : {v:bool | (v = (0.0 <= ((lead_speed - hybrid_flow_8) - (((k_brake * hybrid_flow_9) * (hybrid_flow_8 - lead_speed)) + ((k_brake * (hybrid_flow_8 - lead_speed)) * hybrid_flow_9)))))}
+bind 121 hybrid_pre_1 : {v:real | true}
+bind 122 hybrid_pre_2 : {v:real | true}
+bind 123 hybrid_pre_3 : {v:real | true}
+bind 124 hybrid_start_4 : {v:real | true}
+bind 125 hybrid_start_5 : {v:real | true}
+bind 126 hybrid_start_6 : {v:real | true}
+bind 127 hybrid_flow_7 : {v:real | true}
+bind 128 hybrid_flow_8 : {v:real | true}
+bind 129 hybrid_flow_9 : {v:real | true}
+bind 130 brake : {v:real | (v = -4.0)}
+bind 131 initial_distance : {v:real | (v = 60.0)}
+bind 132 initial_speed : {v:real | (v = 20.0)}
+bind 133 k_brake : {v:real | (v = 0.125)}
+bind 134 lead_speed : {v:real | (v = 25.0)}
+bind 135 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;120;121;122;123;124;125;126;127;128;129;130;131;132;133;134;135]
+  lhs {v:real | (((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && ((((0.0 - hybrid_pre_1) + ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed))) + security_distance) = 0.0)) && (((0.0 - (lead_speed - hybrid_pre_2)) + (((k_brake * hybrid_pre_3) * (hybrid_pre_2 - lead_speed)) + ((k_brake * (hybrid_pre_2 - lead_speed)) * hybrid_pre_3))) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = brake)) && ((hybrid_start_6 = brake) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && (hybrid_flow_9 = brake))}
+  rhs {v:real | (hybrid_goal_14 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-1-flow-2 (2.28s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-1-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 136 hybrid_goal_15 : {v:bool | (v = (security_distance <= (hybrid_flow_7 - ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed)))))}
+bind 137 hybrid_pre_1 : {v:real | true}
+bind 138 hybrid_pre_2 : {v:real | true}
+bind 139 hybrid_pre_3 : {v:real | true}
+bind 140 hybrid_start_4 : {v:real | true}
+bind 141 hybrid_start_5 : {v:real | true}
+bind 142 hybrid_start_6 : {v:real | true}
+bind 143 hybrid_flow_7 : {v:real | true}
+bind 144 hybrid_flow_8 : {v:real | true}
+bind 145 hybrid_flow_9 : {v:real | true}
+bind 146 brake : {v:real | (v = -4.0)}
+bind 147 initial_distance : {v:real | (v = 60.0)}
+bind 148 initial_speed : {v:real | (v = 20.0)}
+bind 149 k_brake : {v:real | (v = 0.125)}
+bind 150 lead_speed : {v:real | (v = 25.0)}
+bind 151 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;136;137;138;139;140;141;142;143;144;145;146;147;148;149;150;151]
+  lhs {v:real | ((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && ((((0.0 - hybrid_pre_1) + ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed))) + security_distance) = 0.0)) && (((0.0 - (lead_speed - hybrid_pre_2)) + (((k_brake * hybrid_pre_3) * (hybrid_pre_2 - lead_speed)) + ((k_brake * (hybrid_pre_2 - lead_speed)) * hybrid_pre_3))) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = brake)) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && ((hybrid_flow_9 = brake) && (security_distance <= (hybrid_flow_7 - ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))))))}
+  rhs {v:real | (hybrid_goal_15 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-1-bridge (1.49s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-2-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 152 hybrid_goal_16 : {v:bool | (v = ((security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))) && (((hybrid_start_6 = 0.0) && (hybrid_start_5 = lead_speed)) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))))}
+bind 153 hybrid_pre_1 : {v:real | true}
+bind 154 hybrid_pre_2 : {v:real | true}
+bind 155 hybrid_pre_3 : {v:real | true}
+bind 156 hybrid_start_4 : {v:real | true}
+bind 157 hybrid_start_5 : {v:real | true}
+bind 158 hybrid_start_6 : {v:real | true}
+bind 159 hybrid_flow_7 : {v:real | true}
+bind 160 hybrid_flow_8 : {v:real | true}
+bind 161 hybrid_flow_9 : {v:real | true}
+bind 162 brake : {v:real | (v = -4.0)}
+bind 163 initial_distance : {v:real | (v = 60.0)}
+bind 164 initial_speed : {v:real | (v = 20.0)}
+bind 165 k_brake : {v:real | (v = 0.125)}
+bind 166 lead_speed : {v:real | (v = 25.0)}
+bind 167 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;152;153;154;155;156;157;158;159;160;161;162;163;164;165;166;167]
+  lhs {v:real | ((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && (((0.0 - hybrid_pre_2) + lead_speed) = 0.0)) && ((0.0 - hybrid_pre_3) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = 0.0))}
+  rhs {v:real | (hybrid_goal_16 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-2-establish (0.09s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-2-flow-1[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 168 hybrid_goal_17 : {v:bool | (v = (0.0 = 0.0))}
+bind 169 hybrid_pre_1 : {v:real | true}
+bind 170 hybrid_pre_2 : {v:real | true}
+bind 171 hybrid_pre_3 : {v:real | true}
+bind 172 hybrid_start_4 : {v:real | true}
+bind 173 hybrid_start_5 : {v:real | true}
+bind 174 hybrid_start_6 : {v:real | true}
+bind 175 hybrid_flow_7 : {v:real | true}
+bind 176 hybrid_flow_8 : {v:real | true}
+bind 177 hybrid_flow_9 : {v:real | true}
+bind 178 brake : {v:real | (v = -4.0)}
+bind 179 initial_distance : {v:real | (v = 60.0)}
+bind 180 initial_speed : {v:real | (v = 20.0)}
+bind 181 k_brake : {v:real | (v = 0.125)}
+bind 182 lead_speed : {v:real | (v = 25.0)}
+bind 183 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;168;169;170;171;172;173;174;175;176;177;178;179;180;181;182;183]
+  lhs {v:real | (((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && (((0.0 - hybrid_pre_2) + lead_speed) = 0.0)) && ((0.0 - hybrid_pre_3) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = 0.0)) && (((hybrid_start_6 = 0.0) && (hybrid_start_5 = lead_speed)) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && true)}
+  rhs {v:real | (hybrid_goal_17 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-2-flow-1 (1.13s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-2-flow-2[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 248 hybrid_goal_22 : {v:bool | (v = (hybrid_flow_9 = 0.0))}
+bind 249 hybrid_pre_1 : {v:real | true}
+bind 250 hybrid_pre_2 : {v:real | true}
+bind 251 hybrid_pre_3 : {v:real | true}
+bind 252 hybrid_start_4 : {v:real | true}
+bind 253 hybrid_start_5 : {v:real | true}
+bind 254 hybrid_start_6 : {v:real | true}
+bind 255 hybrid_flow_7 : {v:real | true}
+bind 256 hybrid_flow_8 : {v:real | true}
+bind 257 hybrid_flow_9 : {v:real | true}
+bind 258 brake : {v:real | (v = -4.0)}
+bind 259 initial_distance : {v:real | (v = 60.0)}
+bind 260 initial_speed : {v:real | (v = 20.0)}
+bind 261 k_brake : {v:real | (v = 0.125)}
+bind 262 lead_speed : {v:real | (v = 25.0)}
+bind 263 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;248;249;250;251;252;253;254;255;256;257;258;259;260;261;262;263]
+  lhs {v:real | (((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && (((0.0 - hybrid_pre_2) + lead_speed) = 0.0)) && ((0.0 - hybrid_pre_3) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = 0.0)) && (((hybrid_start_6 = 0.0) && (hybrid_start_5 = lead_speed)) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && (hybrid_flow_9 = 0.0))}
+  rhs {v:real | (hybrid_goal_22 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-2-flow-2 (1.09s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-2-flow-3[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 264 hybrid_goal_23 : {v:bool | (v = (0.0 <= ((lead_speed - hybrid_flow_8) - (((k_brake * hybrid_flow_9) * (hybrid_flow_8 - lead_speed)) + ((k_brake * (hybrid_flow_8 - lead_speed)) * hybrid_flow_9)))))}
+bind 265 hybrid_pre_1 : {v:real | true}
+bind 266 hybrid_pre_2 : {v:real | true}
+bind 267 hybrid_pre_3 : {v:real | true}
+bind 268 hybrid_start_4 : {v:real | true}
+bind 269 hybrid_start_5 : {v:real | true}
+bind 270 hybrid_start_6 : {v:real | true}
+bind 271 hybrid_flow_7 : {v:real | true}
+bind 272 hybrid_flow_8 : {v:real | true}
+bind 273 hybrid_flow_9 : {v:real | true}
+bind 274 brake : {v:real | (v = -4.0)}
+bind 275 initial_distance : {v:real | (v = 60.0)}
+bind 276 initial_speed : {v:real | (v = 20.0)}
+bind 277 k_brake : {v:real | (v = 0.125)}
+bind 278 lead_speed : {v:real | (v = 25.0)}
+bind 279 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;264;265;266;267;268;269;270;271;272;273;274;275;276;277;278;279]
+  lhs {v:real | (((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && (((0.0 - hybrid_pre_2) + lead_speed) = 0.0)) && ((0.0 - hybrid_pre_3) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = 0.0)) && (((hybrid_start_6 = 0.0) && (hybrid_start_5 = lead_speed)) && (security_distance <= (hybrid_start_4 - ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed)))))) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && ((hybrid_flow_8 = lead_speed) && (hybrid_flow_9 = 0.0)))}
+  rhs {v:real | (hybrid_goal_23 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-2-flow-3 (1.10s)[0m
+
+
+
+[1;36m>>> [CHECKING] (distance,speed,acceleration):T2-2-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 280 hybrid_goal_24 : {v:bool | (v = (security_distance <= (hybrid_flow_7 - ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed)))))}
+bind 281 hybrid_pre_1 : {v:real | true}
+bind 282 hybrid_pre_2 : {v:real | true}
+bind 283 hybrid_pre_3 : {v:real | true}
+bind 284 hybrid_start_4 : {v:real | true}
+bind 285 hybrid_start_5 : {v:real | true}
+bind 286 hybrid_start_6 : {v:real | true}
+bind 287 hybrid_flow_7 : {v:real | true}
+bind 288 hybrid_flow_8 : {v:real | true}
+bind 289 hybrid_flow_9 : {v:real | true}
+bind 290 brake : {v:real | (v = -4.0)}
+bind 291 initial_distance : {v:real | (v = 60.0)}
+bind 292 initial_speed : {v:real | (v = 20.0)}
+bind 293 k_brake : {v:real | (v = 0.125)}
+bind 294 lead_speed : {v:real | (v = 25.0)}
+bind 295 security_distance : {v:real | (v = 20.0)}
+
+constraint:
+  env [0;1;2;3;280;281;282;283;284;285;286;287;288;289;290;291;292;293;294;295]
+  lhs {v:real | ((((((((security_distance <= (hybrid_pre_1 - ((k_brake * (hybrid_pre_2 - lead_speed)) * (hybrid_pre_2 - lead_speed)))) && (((0.0 - hybrid_pre_2) + lead_speed) = 0.0)) && ((0.0 - hybrid_pre_3) >= 0.0)) && (hybrid_start_4 = hybrid_pre_1)) && (hybrid_start_5 = hybrid_pre_2)) && (hybrid_start_6 = 0.0)) && (((((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) < 0.0) || (((((0.0 - hybrid_start_4) + ((k_brake * (hybrid_start_5 - lead_speed)) * (hybrid_start_5 - lead_speed))) + security_distance) = 0.0) && (((0.0 - (lead_speed - hybrid_start_5)) + (((k_brake * hybrid_start_6) * (hybrid_start_5 - lead_speed)) + ((k_brake * (hybrid_start_5 - lead_speed)) * hybrid_start_6))) < 0.0))) => ((((0.0 - hybrid_flow_7) + ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))) + security_distance) <= 0.0)) && (((((0.0 - hybrid_start_5) + lead_speed) < 0.0) || ((((0.0 - hybrid_start_5) + lead_speed) = 0.0) && ((0.0 - hybrid_start_6) < 0.0))) => (((0.0 - hybrid_flow_8) + lead_speed) <= 0.0)))) && (((hybrid_flow_9 = 0.0) && (hybrid_flow_8 = lead_speed)) && (security_distance <= (hybrid_flow_7 - ((k_brake * (hybrid_flow_8 - lead_speed)) * (hybrid_flow_8 - lead_speed))))))}
+  rhs {v:real | (hybrid_goal_24 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (distance,speed,acceleration):T2-2-bridge (0.87s)[0m
+
+[DEBUG] : [NF:synth LHS] {v:emptytype | ((v = <complex-expr>) && nxt (globally ((v = <complex-expr>))))}
+[DEBUG] : Efundecl main
+
+[DEBUG] : # of Arguments: 1
+
+[DEBUG] : skipping main function
+[DEBUG] : [32mProgram is well-typed: all generated fixpoint checks are safe.[0m

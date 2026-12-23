@@ -1,0 +1,64 @@
+test,category,expected,exit_code,actual,premise,expected_outcome
+hybrid_good/active_boundary.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/darboux.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/equilibrium.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/global_constant.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/inward_upper_boundary.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/main.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/monotonic.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/nonlinear.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/reset_old_state.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/reset_stream.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/reset_stream_unannotated.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/sawtooth.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/separate_init.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/trivial.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/vector_binder_shadow.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/vector_oscillator.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/vector_separate_init.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/vector_swap_reset.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/vector_three_states.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_good/vector_watertank.zls,Valid hybrid program,accepted,0,accepted,,True
+hybrid_bad/body.zls,Unsafe return (T3),return alias,2,Liquid type error: bad return alias does not satisfy its annotation,,True
+hybrid_bad/bounce_energy_increase.zls,Unsafe reset,T2-1-establish,2,"T-DER-FIN: (height,velocity):T2-1-establish obligation failed",T2-1-establish,True
+hybrid_bad/bridge.zls,Insufficient invariant (bridge),T1-bridge,2,T-DER-FIN: x:T1-bridge obligation failed,T1-bridge,True
+hybrid_bad/cubic_crossing_reset.zls,Unsafe reset,T2-1-establish,2,"T-DER-FIN: (position,clock):T2-1-establish obligation failed",T2-1-establish,True
+hybrid_bad/cut_forward_assumption.zls,Circular invariant reasoning,T1-flow-1,2,"T-DER-FIN: (position,velocity):T1-flow-1 obligation failed",T1-flow-1,True
+hybrid_bad/cut_self_assumption.zls,Circular invariant reasoning,T1-flow-1,2,"T-DER-FIN: (position,velocity):T1-flow-1 obligation failed",T1-flow-1,True
+hybrid_bad/darboux_equality.zls,Invalid Darboux cofactor,T1-flow-1,2,T-DER-FIN: x:T1-flow-1 obligation failed,T1-flow-1,True
+hybrid_bad/darboux_incorrect_hint.zls,Invalid Darboux cofactor,T1-flow-1,2,T-DER-FIN: x:T1-flow-1 obligation failed,T1-flow-1,True
+hybrid_bad/darboux_initial.zls,Unsafe initializer,T1-establish,2,T-DER-FIN: x:T1-establish obligation failed,T1-establish,True
+hybrid_bad/darboux_reset.zls,Unsafe reset,T2-1-establish,2,T-DER-FIN: x:T2-1-establish obligation failed,T2-1-establish,True
+hybrid_bad/darboux_self_assumption.zls,Circular invariant reasoning,T1-flow-1,2,T-DER-FIN: x:T1-flow-1 obligation failed,T1-flow-1,True
+hybrid_bad/darboux_wrong_cofactor.zls,Invalid Darboux cofactor,T1-flow-1,2,T-DER-FIN: x:T1-flow-1 obligation failed,T1-flow-1,True
+hybrid_bad/flow.zls,Invalid differential invariant,T1-flow,2,T-DER-FIN: x:T1-flow obligation failed,T1-flow,True
+hybrid_bad/initial_invariant.zls,Unsafe initializer,T1-establish,2,T-DER-FIN: x:T1-establish obligation failed,T1-establish,True
+hybrid_bad/initial_safety.zls,Unsafe initializer,T1-establish,2,T-DER-FIN: x:T1-establish obligation failed,T1-establish,True
+hybrid_bad/initial_self_reference.zls,Ill-formed or unsupported annotation,initializer cannot read the current state,2,T-DER-FIN: initializer cannot read the current state,,True
+hybrid_bad/local_alias.zls,Ill-formed or unsupported annotation,polynomial expressions in the derivative state,2,T-DER-FIN: this rule supports polynomial expressions in the derivative state and verified global constants,,True
+hybrid_bad/main.zls,Unsafe initializer,T1-establish,2,T-DER-FIN: x:T1-establish obligation failed,T1-establish,True
+hybrid_bad/missing_initializer.zls,Ill-formed or unsupported annotation,an explicitly annotated initializer is required,2,T-DER-FIN: an explicitly annotated initializer is required,,True
+hybrid_bad/missing_invariant.zls,Ill-formed or unsupported annotation,T1 requires an expression refinement,2,T-DER-FIN: T1 requires an expression refinement specifying its inductive invariant,,True
+hybrid_bad/multiple_states.zls,Ill-formed or unsupported annotation,one derivative group,2,T-DER-FIN: this implementation supports one derivative group per function; combine coupled states in a tuple,,True
+hybrid_bad/outward_boundary.zls,Inactive zero-crossing guard,T2-1-bridge,2,T-DER-FIN: x:T2-1-bridge obligation failed,T2-1-bridge,True
+hybrid_bad/placement.zls,Ill-formed or unsupported annotation,top-level let/where equation group,2,T-DER-FIN: annotated derivatives must occur in a top-level let/where equation group,,True
+hybrid_bad/reset_bridge.zls,Insufficient invariant (bridge),T2-1-bridge,2,T-DER-FIN: x:T2-1-bridge obligation failed,T2-1-bridge,True
+hybrid_bad/reset_flow.zls,Invalid differential invariant,T2-1-flow,2,T-DER-FIN: x:T2-1-flow obligation failed,T2-1-flow,True
+hybrid_bad/reset_invariant.zls,Unsafe reset,T2-1-establish,2,T-DER-FIN: x:T2-1-establish obligation failed,T2-1-establish,True
+hybrid_bad/reset_missing_invariant.zls,Ill-formed or unsupported annotation,T2-1 requires an expression refinement,2,T-DER-FIN: T2-1 requires an expression refinement specifying its inductive invariant,,True
+hybrid_bad/reset_safety.zls,Unsafe reset,T2-1-establish,2,T-DER-FIN: x:T2-1-establish obligation failed,T2-1-establish,True
+hybrid_bad/stationary_boundary.zls,Inactive zero-crossing guard,T1-bridge,2,T-DER-FIN: x:T1-bridge obligation failed,T1-bridge,True
+hybrid_bad/stream_base.zls,Invalid reset stream (fby),stream-1-base,2,T-DER-FIN: x:stream-1-base obligation failed (initial fby value),,True
+hybrid_bad/stream_bridge.zls,Insufficient invariant (bridge),T2-1-bridge,2,T-DER-FIN: x:T2-1-bridge obligation failed,T2-1-bridge,True
+hybrid_bad/stream_first_instant.zls,Unsafe reset,T2-1-establish,2,T-DER-FIN: x:T2-1-establish obligation failed,T2-1-establish,True
+hybrid_bad/stream_reads_state.zls,Ill-formed or unsupported annotation,cannot read the current state,2,T-DER-FIN: initializer cannot read the current state,,True
+hybrid_bad/stream_step.zls,Invalid reset stream (fby),stream-1-step,2,T-DER-FIN: x:stream-1-step obligation failed (fby successor),,True
+hybrid_bad/stream_unannotated.zls,Unsafe reset,T2-1-establish,2,T-DER-FIN: x:T2-1-establish obligation failed,T2-1-establish,True
+hybrid_bad/temporal_invariant.zls,Ill-formed or unsupported annotation,unsupported hybrid expression: nxt,2,T-DER-FIN: unsupported hybrid expression: nxt,,True
+hybrid_bad/vector_body.zls,Unsafe return (T3),return alias,2,Liquid type error: bad return alias does not satisfy its annotation,,True
+hybrid_bad/vector_flow.zls,Circular invariant reasoning,T1-flow,2,"T-DER-FIN: (position,velocity):T1-flow obligation failed",T1-flow,True
+hybrid_bad/vector_initial_invariant.zls,Unsafe initializer,T1-establish,2,"T-DER-FIN: (position,velocity):T1-establish obligation failed",T1-establish,True
+hybrid_bad/vector_initial_self_reference.zls,Ill-formed or unsupported annotation,initializer cannot read the current state,2,T-DER-FIN: initializer cannot read the current state,,True
+hybrid_bad/vector_last_rhs.zls,Ill-formed or unsupported annotation,polynomial expressions in the derivative state,2,T-DER-FIN: this rule supports polynomial expressions in the derivative state and verified global constants,,True
+hybrid_bad/vector_reset_flow.zls,Inactive zero-crossing guard,T2-1-flow,2,"T-DER-FIN: (position,velocity):T2-1-flow obligation failed",T2-1-flow,True
+hybrid_bad/vector_reset_safety.zls,Unsafe reset,T2-1-establish,2,"T-DER-FIN: (position,velocity):T2-1-establish obligation failed",T2-1-establish,True

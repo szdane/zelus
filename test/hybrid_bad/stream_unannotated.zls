@@ -1,0 +1,7 @@
+(* T2-1-establish *)
+let hybrid bad () = x where
+  rec der (x : {v:float | globally (v <= 0.0)}) = 1.0
+    init ((-1.0) : {v:float | globally (true)})
+    reset up (x) ->
+      ((let rec xr = (-2.0) fby (xr -. 1.0) in xr)
+         : {v:float | globally (true)})

@@ -1,0 +1,19 @@
+(* Decreasing sawtooth (NFM extension, Appendix D.1).
+   The derivative annotation is the safety property phi = G(x <= 0).
+   The reset value is a stateful stream -2, -3, -4, ... produced by fby.
+   Its refinement G(v <= -2) is proven by fby induction
+   (-2 <= -2, and xr <= -2 => xr - 1 <= -2), so every reset enters the next
+   segment strictly below the guard, which keeps the guard active.
+   The auxiliary segment invariants are trivial (psi = true). *)
+
+let hybrid sawtooth () : {r:float | globally (r <= 0.0)} = x where
+  rec der (x : {v:float | globally (v <= 0.0)}) = 1.0
+    init ((-1.0) : {v:float | globally (true)})
+    reset up (x) ->
+      ((let rec (xr : {v:float | globally (v <= -2.0)}) = (-2.0) fby (xr -. 1.0) in xr)
+         : {v:float | globally (true)})
+
+let hybrid main () = () where
+  rec x = sawtooth ()
+  and trigger = period (0.1)
+  and _ = present trigger -> (print_float x; print_newline ())

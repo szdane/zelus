@@ -362,6 +362,29 @@ let save_failing_fq ~(label : string) (fq_txt : string) : string option =
    and the message that points at it. *)
 (* Quiet queries try optional proof certificates. A rejected candidate is
    inconclusive; the final mandatory check still reports and saves failures. *)
+(* Evaluation instrumentation (journal experiments). Purely observational:
+   counters and timers only, reported when ZELUS_VERIFY_STATS names a file.
+   Nothing here influences which queries are built or how they are decided. *)
+module Stats = struct
+  let solver_s = ref 0.0          (* wall time inside Sys.command "fixpoint" *)
+  let queries = ref 0             (* mandatory queries sent to fixpoint *)
+  let quiet_queries = ref 0       (* optional Darboux-candidate queries *)
+  let quiet_accepted = ref 0
+  let failed = ref 0
+  let constraints = ref 0         (* "constraint:" blocks across all queries *)
+  let darboux_atoms = ref 0       (* atoms discharged by a Darboux cofactor *)
+  let di_atoms = ref 0            (* atoms discharged by plain differential induction *)
+  let cut_checks = ref 0          (* flow checks that had earlier cuts available *)
+  let guarded_segments = ref 0    (* segments whose flow/bridge LHS has domain facts *)
+  let trivial (g : Zparsetree.exp) = match g.Zparsetree.desc with
+    | Zparsetree.Econst (Ebool true) -> true | _ -> false
+  let count_constraints txt =
+    let re = Str.regexp "^constraint:" in
+    let rec go i n = match Str.search_forward re txt i with
+      | j -> go (j + 1) (n + 1) | exception Not_found -> n in
+    go 0 0
+end
+
 let fixpoint_is_safe ?(label = "check") ?(quiet = false) (fq_txt : string) : bool =
   ensure_fixpoint_installed ();
 (* debug (Printf.sprintf "%s" fq_txt); *)
@@ -391,6 +414,11 @@ let fixpoint_is_safe ?(label = "check") ?(quiet = false) (fq_txt : string) : boo
   let status = Sys.command (Printf.sprintf "fixpoint %s%s" (Filename.quote tmp)
     (if quiet then " > /dev/null 2>&1" else "")) in
   let dt = Unix.gettimeofday () -. t0 in
+  Stats.solver_s := !Stats.solver_s +. dt;
+  if quiet then begin incr Stats.quiet_queries;
+    if status = 0 then incr Stats.quiet_accepted end
+  else begin incr Stats.queries; if status <> 0 then incr Stats.failed end;
+  Stats.constraints := !Stats.constraints + Stats.count_constraints fq_txt;
   if not quiet then begin
     if status = 0 then begin
       let color = if dt > 10.0 then "\027[1;38;5;208m" else "\027[1;32m" in
@@ -3571,9 +3599,65 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
             constants := Zmisc.S.add n !constants;
             mk_var n
         | None -> fail ("no verified constant binding for " ^ n) in
+      (* Discrete reset streams (T-FBY + T-LETREC, NFM extension App. D.1).
+         Each [let rec s = e0 fby e1 in body] occurring in an initializer or
+         reset value, optionally annotated [s : {v | tau}], becomes a fresh
+         symbol known only to satisfy the globally part of tau (if any).
+         Every value of s satisfies G(p) by induction on fby:
+         p(e0) and p(s) => p(e1). e0, e1 and tau may read only
+         verified constants and s itself, never the continuous state, so the
+         induction is closed whatever instants the stream is sampled at. *)
+      let streams = ref [] in
+      let subst n by p =
+        let rec replace (p : Zparsetree.exp) =
+          match p.desc with
+          | Evar (Name m) when m = n -> by
+          | Eapp (ai, f, args) -> {p with desc = Eapp (ai, f, List.map replace args)}
+          | Etypeconstraint (q, t) -> {p with desc = Etypeconstraint (replace q, t)}
+          | _ -> p in
+        replace p in
+      let strip_globally p = match p.desc with
+        | Eapp (_, {desc = Evar (Name "globally")}, [p]) -> p
+        | _ -> p in
       let rec convert ?(binders=[]) ?(locals=[]) ?(last=false) ?(self=true) (e : Zelus.exp) =
         let recur = convert ~binders ~locals ~last ~self in
         match e.e_desc with
+        | Zelus.Elet ({l_rec = true; l_eq = [{eq_desc = EQeq (pat,
+              {e_desc = Zelus.Eop (Zelus.Efby, [first; next]); _}); _}]; _}, body) ->
+            let s, annotation = match pat.p_desc with
+              | Zelus.Etypeconstraintpat ({p_desc = Evarpat s; _}, annotation) ->
+                  s, Some annotation
+              | Zelus.Evarpat s -> s, None
+              | _ -> fail "a recursive reset stream must bind a single scalar" in
+            let r = gensym "hybrid_stream" in
+            (* A refinement is checked with its stream meaning, not demanded
+               in a particular form: an unwrapped conjunct constrains only the
+               first instant (cf. tests/pos/fby01.zls) and is checked against
+               e0 alone; a globally(p) conjunct is proven by fby induction.
+               Only the globally part holds at every sampled value, so only it
+               is assumed at segment entry. Whatever is not assumed must be
+               unnecessary for the T1/T2 obligations, or those fail. *)
+            let rec conjuncts (p : Zparsetree.exp) = match p.desc with
+              | Eapp (_, {desc = Evar (Name "&&"); _}, [a; b]) -> conjuncts a @ conjuncts b
+              | _ -> [p] in
+            let always, initially = match annotation with
+              | None -> [], []
+              | Some annotation -> (match fields annotation with
+                  | [binder], pred ->
+                      List.partition_map (fun (c : Zparsetree.exp) -> match c.desc with
+                        | Eapp (_, {desc = Evar (Name "globally")}, [p]) -> Left p
+                        | _ -> Right c)
+                        (conjuncts (convert ~binders:[binder, r] ~self:false pred))
+                  | _ -> fail "a recursive reset stream must be a scalar refinement") in
+            let stream_locals = [s.Zident.num, r] in
+            let first = convert ~locals:stream_locals ~self:false first in
+            let next = convert ~locals:stream_locals ~self:false next in
+            (* Recorded even when unannotated: the symbol must be bound in
+               the solver environment; its obligations are then trivial. *)
+            let tau = mk_big_and always in
+            streams := (r, tau, subst r first (mk_big_and (always @ initially)),
+                        if always = [] then mk_true else subst r next tau) :: !streams;
+            convert ~binders ~locals:((s.Zident.num, r) :: locals) ~last ~self body
         | Zelus.Econst (Efloat _ | Eint _ | Ebool _ as c) ->
             { desc = Econst (fst (literal_and_base c)); loc = e.e_loc }
         | Zelus.Elocal x when List.mem_assoc x.Zident.source binders ->
@@ -3612,9 +3696,7 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
         let pred = convert ~binders:(List.combine binders states) pred in
         (* A derivative annotation denotes a continuous invariant. Accept
            either a plain predicate or one outer globally wrapper only. *)
-        match pred.desc with
-        | Eapp (_, {desc = Evar (Name "globally")}, [p]) -> p
-        | _ -> pred in
+        strip_globally pred in
       let values ?(last=false) ~initial expression =
         let rec unpack locals expression =
           match expression.Zelus.e_desc with
@@ -3659,8 +3741,11 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
           segment (Printf.sprintf "T2-%d" (i + 1))
             (mk_and safety (mk_eq (List.nth guards i) zero))
             ~initial:false h.p_body) handlers in
+      (* Stream symbols occur only in entry values (evaluated at pre), never
+         in a flow formula; the zero entry serves arithmetic validation. *)
       let derivatives = List.map2 (fun state rhs -> Name state, rhs) states rhs @
-        List.map (fun n -> Name n, zero) (Zmisc.S.elements !constants) in
+        List.map (fun n -> Name n, zero) (Zmisc.S.elements !constants) @
+        List.map (fun (r, _, _, _) -> Name r, zero) !streams in
       let derivative p =
         try differentiate_predicate ~derivatives p with
         | Predicate_derivative_error (_, message) -> fail message in
@@ -3715,31 +3800,44 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
         implies active (binary "<=" (at flow u) zero)) guards guard_derivatives) in
       (* Build an isolated solver environment. In particular, existing local
          aliases or last_* ghosts must not pin the arbitrary flow state. *)
+      let stream_names = List.map (fun (r, _, _, _) -> r) !streams in
       let env = List.map (fun n -> mk_refine n "float" mk_true)
-          (pre_names @ start_names @ flow_names) @
+          (pre_names @ start_names @ flow_names @ stream_names) @
         List.map (fun n -> match find_binding n with
           | Some ty -> invariant_only_type ty
           | None -> assert false) (Zmisc.S.elements !constants) in
+      let prove ?(quiet=false) label lhs goal =
+        match goal.desc with
+        | Econst (Ebool true) -> true
+        | _ ->
+            let label = name ^ ":" ^ label in
+            (* Fixpoint rejects a RHS that simplifies to an empty conjunction
+               (e.g. D(x=0) for x'=0). Name the goal in the environment so
+               these valid constant obligations still have an atomic RHS. *)
+            let goal_name = fresh "hybrid_goal" in
+            let env = mk_refine goal_name "bool" (mk_eq (mk_v ()) goal) :: env in
+            let query = Gen.to_fq value_var ~cid:5
+              ~lhs:(mk_refine value_var "float" lhs)
+              ~rhs:(mk_refine value_var "float" (mk_eq (mk_var goal_name) mk_true))
+              ~env () in
+            fixpoint_is_safe ~label ~quiet query in
+      (* fby induction for each reset stream; afterwards each stream symbol
+         may be assumed to satisfy its refinement at segment entry. *)
+      List.iteri (fun i (_, tau, base, step) ->
+        let label = Printf.sprintf "stream-%d" (i + 1) in
+        if not (prove (label ^ "-base") mk_true base) then
+          fail (name ^ ":" ^ label ^ "-base obligation failed (initial fby value)");
+        if not (prove (label ^ "-step") tau step) then
+          fail (name ^ ":" ^ label ^ "-step obligation failed (fby successor)"))
+        (List.rev !streams);
+      let stream_facts = List.map (fun (_, tau, _, _) -> tau) !streams in
       List.iteri (fun segment_index (label, source, value, invariant) ->
         let source = if segment_index = 0 then source else
           mk_and source (List.nth crossing_conditions (segment_index - 1)) in
         let assignments = List.map2 (fun s value -> mk_eq s (at pre value)) start value in
-        let assumptions = mk_big_and (at pre source :: assignments) in
+        let assumptions = mk_big_and (at pre source :: assignments @ stream_facts) in
         let is_safe ?(quiet=false) suffix lhs goal =
-          match goal.desc with
-          | Econst (Ebool true) -> true
-          | _ ->
-              let label = name ^ ":" ^ label ^ "-" ^ suffix in
-              (* Fixpoint rejects a RHS that simplifies to an empty conjunction
-                 (e.g. D(x=0) for x'=0). Name the goal in the environment so
-                 these valid constant obligations still have an atomic RHS. *)
-              let goal_name = fresh "hybrid_goal" in
-              let env = mk_refine goal_name "bool" (mk_eq (mk_v ()) goal) :: env in
-              let query = Gen.to_fq value_var ~cid:5
-                ~lhs:(mk_refine value_var "float" lhs)
-                ~rhs:(mk_refine value_var "float" (mk_eq (mk_var goal_name) mk_true))
-                ~env () in
-              fixpoint_is_safe ~label ~quiet query in
+          prove ~quiet (label ^ "-" ^ suffix) lhs goal in
         let check suffix lhs goal =
           if not (is_safe suffix lhs goal) then
             fail (name ^ ":" ^ label ^ "-" ^ suffix ^ " obligation failed") in
@@ -3782,17 +3880,25 @@ let process_derivative ~aliases (eq : Zelus.eq) : unit =
                 if safe then debug (Printf.sprintf "[Darboux] %s:%s-%s: %s"
                   name label suffix (Pprint.string_of_expr goal));
                 safe) candidates in
-              if not accepted then check suffix lhs (at flow (derivative atom))
+              if accepted then incr Stats.darboux_atoms
+              else begin
+                let goal = at flow (derivative atom) in
+                check suffix lhs goal;
+                if not (Stats.trivial goal) then incr Stats.di_atoms end
           | _ ->
               let atom = if negated then mk_not p else p in
-              check suffix lhs (at flow (derivative atom)) in
+              let goal = at flow (derivative atom) in
+              check suffix lhs goal;
+              if not (Stats.trivial goal) then incr Stats.di_atoms in
         List.iteri (fun i part ->
           let suffix = if List.length parts = 1 then "flow" else
             Printf.sprintf "flow-%d" (i + 1) in
           let lhs = mk_big_and
             [assumptions; at start invariant; domain; mk_big_and !proven] in
+          if !proven <> [] then incr Stats.cut_checks;
           check_darboux suffix lhs false part;
           proven := at flow part :: !proven) parts;
+        if guards <> [] then incr Stats.guarded_segments;
         check "bridge" (mk_big_and [assumptions; domain; at flow invariant])
           (at flow safety)) segments;
       (* T3: only the verified safety invariant is exported to the body. *)

@@ -1,0 +1,460 @@
+compiling watertank_vector
+ide: IDENT: tank
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+Desc const
+Simple expression
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+expression: INFIX0: e1 <= e2
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+expression: INFIX0: e1 <= e2
+expression_desc: e1 && e2
+Desc seq expression
+new-syntax type refinement
+ide: IDENT: level
+ext_ident: ide: level
+Desc var
+Simple expression
+ide: IDENT: level
+ide: IDENT: rate
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: l:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: f:type_expression
+label_type star list
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+Desc const
+Simple expression
+ide: IDENT: l
+ext_ident: ide: l
+Desc var
+Simple expression
+expression: INFIX0: e1 <= e2
+ide: IDENT: l
+ext_ident: ide: l
+Desc var
+Simple expression
+Desc const
+Simple expression
+expression: INFIX0: e1 <= e2
+expression_desc: e1 && e2
+Desc seq expression
+new-syntax refinement tuple
+ide: IDENT: rate
+ext_ident: ide: rate
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+Simple expression
+Desc const
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: l:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: f:type_expression
+label_type star list
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+Desc const
+Simple expression
+ide: IDENT: f
+ext_ident: ide: f
+Desc var
+Simple expression
+expression: INFIX0: e1 <= e2
+ide: IDENT: f
+ext_ident: ide: f
+Desc var
+Simple expression
+Desc const
+Simple expression
+expression: INFIX0: e1 <= e2
+expression_desc: e1 && e2
+Desc seq expression
+new-syntax refinement tuple
+Desc type constraint
+Simple expression
+ide: IDENT: level
+ext_ident: ide: level
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+ide: IDENT: level
+Desc last
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: l:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: f:type_expression
+label_type star list
+Desc const
+Simple expression
+new-syntax refinement tuple
+Desc type constraint
+Simple expression
+Desc const
+Simple expression
+ide: IDENT: level
+ext_ident: ide: level
+Desc var
+Simple expression
+Desc seq expression
+ide: IDENT: level
+Desc last
+Simple expression
+Desc const
+Simple expression
+Desc Tuple
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: l:type_expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: f:type_expression
+label_type star list
+Desc const
+Simple expression
+new-syntax refinement tuple
+Desc type constraint
+Simple expression
+Kinded refinement function with WHERE
+ide: IDENT: main
+Desc void
+Simple expression
+ide: IDENT: level
+simple_pattern: ide
+ide: IDENT: tank
+ext_ident: ide: tank
+Desc var
+Desc void
+ide: IDENT: trigger
+simple_pattern: ide
+Desc const
+Simple expression
+ide: IDENT: trigger
+ext_ident: ide: trigger
+Desc var
+ide: IDENT: print_float
+ext_ident: ide: print_float
+Desc var
+ide: IDENT: level
+ext_ident: ide: level
+Desc var
+ide: IDENT: print_newline
+ext_ident: ide: print_newline
+Desc var
+Desc void
+Desc seq expression
+Simple expression
+Kinded non-refinement function with WHERE
+[DEBUG] : Efundecl tank
+
+[DEBUG] : # of Arguments: 1
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T1-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 6 hybrid_goal_7 : {v:bool | (v = (((1.0 <= hybrid_start_3) && (hybrid_start_3 <= 9.0)) && ((1.0 <= hybrid_start_4) && (hybrid_start_4 <= 9.0))))}
+bind 7 hybrid_pre_1 : {v:real | true}
+bind 8 hybrid_pre_2 : {v:real | true}
+bind 9 hybrid_start_3 : {v:real | true}
+bind 10 hybrid_start_4 : {v:real | true}
+bind 11 hybrid_flow_5 : {v:real | true}
+bind 12 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;6;7;8;9;10;11;12]
+  lhs {v:real | ((true && (hybrid_start_3 = 5.0)) && (hybrid_start_4 = 5.0))}
+  rhs {v:real | (hybrid_goal_7 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T1-establish (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T1-flow-1[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 13 hybrid_goal_8 : {v:bool | (v = (0.0 <= 0.0))}
+bind 14 hybrid_pre_1 : {v:real | true}
+bind 15 hybrid_pre_2 : {v:real | true}
+bind 16 hybrid_start_3 : {v:real | true}
+bind 17 hybrid_start_4 : {v:real | true}
+bind 18 hybrid_flow_5 : {v:real | true}
+bind 19 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;13;14;15;16;17;18;19]
+  lhs {v:real | (((((true && (hybrid_start_3 = 5.0)) && (hybrid_start_4 = 5.0)) && ((1.0 <= hybrid_start_4) && (hybrid_start_4 <= 9.0))) && (((((hybrid_start_3 - 9.0) < 0.0) || (((hybrid_start_3 - 9.0) = 0.0) && (hybrid_start_4 < 0.0))) => ((hybrid_flow_5 - 9.0) <= 0.0)) && ((((1.0 - hybrid_start_3) < 0.0) || (((1.0 - hybrid_start_3) = 0.0) && ((0.0 - hybrid_start_4) < 0.0))) => ((1.0 - hybrid_flow_5) <= 0.0)))) && true)}
+  rhs {v:real | (hybrid_goal_8 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T1-flow-1 (0.07s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T1-flow-2[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 20 hybrid_goal_9 : {v:bool | (v = (0.0 <= 0.0))}
+bind 21 hybrid_pre_1 : {v:real | true}
+bind 22 hybrid_pre_2 : {v:real | true}
+bind 23 hybrid_start_3 : {v:real | true}
+bind 24 hybrid_start_4 : {v:real | true}
+bind 25 hybrid_flow_5 : {v:real | true}
+bind 26 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;20;21;22;23;24;25;26]
+  lhs {v:real | (((((true && (hybrid_start_3 = 5.0)) && (hybrid_start_4 = 5.0)) && ((1.0 <= hybrid_start_4) && (hybrid_start_4 <= 9.0))) && (((((hybrid_start_3 - 9.0) < 0.0) || (((hybrid_start_3 - 9.0) = 0.0) && (hybrid_start_4 < 0.0))) => ((hybrid_flow_5 - 9.0) <= 0.0)) && ((((1.0 - hybrid_start_3) < 0.0) || (((1.0 - hybrid_start_3) = 0.0) && ((0.0 - hybrid_start_4) < 0.0))) => ((1.0 - hybrid_flow_5) <= 0.0)))) && (1.0 <= hybrid_flow_6))}
+  rhs {v:real | (hybrid_goal_9 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T1-flow-2 (0.06s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T1-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 27 hybrid_goal_10 : {v:bool | (v = ((1.0 <= hybrid_flow_5) && (hybrid_flow_5 <= 9.0)))}
+bind 28 hybrid_pre_1 : {v:real | true}
+bind 29 hybrid_pre_2 : {v:real | true}
+bind 30 hybrid_start_3 : {v:real | true}
+bind 31 hybrid_start_4 : {v:real | true}
+bind 32 hybrid_flow_5 : {v:real | true}
+bind 33 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;27;28;29;30;31;32;33]
+  lhs {v:real | ((((true && (hybrid_start_3 = 5.0)) && (hybrid_start_4 = 5.0)) && (((((hybrid_start_3 - 9.0) < 0.0) || (((hybrid_start_3 - 9.0) = 0.0) && (hybrid_start_4 < 0.0))) => ((hybrid_flow_5 - 9.0) <= 0.0)) && ((((1.0 - hybrid_start_3) < 0.0) || (((1.0 - hybrid_start_3) = 0.0) && ((0.0 - hybrid_start_4) < 0.0))) => ((1.0 - hybrid_flow_5) <= 0.0)))) && ((1.0 <= hybrid_flow_6) && (hybrid_flow_6 <= 9.0)))}
+  rhs {v:real | (hybrid_goal_10 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T1-bridge (0.06s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T2-1-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 34 hybrid_goal_11 : {v:bool | (v = (((1.0 <= hybrid_start_3) && (hybrid_start_3 <= 9.0)) && true))}
+bind 35 hybrid_pre_1 : {v:real | true}
+bind 36 hybrid_pre_2 : {v:real | true}
+bind 37 hybrid_start_3 : {v:real | true}
+bind 38 hybrid_start_4 : {v:real | true}
+bind 39 hybrid_flow_5 : {v:real | true}
+bind 40 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;34;35;36;37;38;39;40]
+  lhs {v:real | ((((((1.0 <= hybrid_pre_1) && (hybrid_pre_1 <= 9.0)) && ((hybrid_pre_1 - 9.0) = 0.0)) && (hybrid_pre_2 >= 0.0)) && (hybrid_start_3 = hybrid_pre_1)) && (hybrid_start_4 = -5.0))}
+  rhs {v:real | (hybrid_goal_11 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T2-1-establish (0.03s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T2-1-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 41 hybrid_goal_12 : {v:bool | (v = ((1.0 <= hybrid_flow_5) && (hybrid_flow_5 <= 9.0)))}
+bind 42 hybrid_pre_1 : {v:real | true}
+bind 43 hybrid_pre_2 : {v:real | true}
+bind 44 hybrid_start_3 : {v:real | true}
+bind 45 hybrid_start_4 : {v:real | true}
+bind 46 hybrid_flow_5 : {v:real | true}
+bind 47 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;41;42;43;44;45;46;47]
+  lhs {v:real | ((((((((1.0 <= hybrid_pre_1) && (hybrid_pre_1 <= 9.0)) && ((hybrid_pre_1 - 9.0) = 0.0)) && (hybrid_pre_2 >= 0.0)) && (hybrid_start_3 = hybrid_pre_1)) && (hybrid_start_4 = -5.0)) && (((((hybrid_start_3 - 9.0) < 0.0) || (((hybrid_start_3 - 9.0) = 0.0) && (hybrid_start_4 < 0.0))) => ((hybrid_flow_5 - 9.0) <= 0.0)) && ((((1.0 - hybrid_start_3) < 0.0) || (((1.0 - hybrid_start_3) = 0.0) && ((0.0 - hybrid_start_4) < 0.0))) => ((1.0 - hybrid_flow_5) <= 0.0)))) && true)}
+  rhs {v:real | (hybrid_goal_12 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T2-1-bridge (0.08s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T2-2-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 48 hybrid_goal_13 : {v:bool | (v = (((1.0 <= hybrid_start_3) && (hybrid_start_3 <= 9.0)) && true))}
+bind 49 hybrid_pre_1 : {v:real | true}
+bind 50 hybrid_pre_2 : {v:real | true}
+bind 51 hybrid_start_3 : {v:real | true}
+bind 52 hybrid_start_4 : {v:real | true}
+bind 53 hybrid_flow_5 : {v:real | true}
+bind 54 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;48;49;50;51;52;53;54]
+  lhs {v:real | ((((((1.0 <= hybrid_pre_1) && (hybrid_pre_1 <= 9.0)) && ((1.0 - hybrid_pre_1) = 0.0)) && ((0.0 - hybrid_pre_2) >= 0.0)) && (hybrid_start_3 = hybrid_pre_1)) && (hybrid_start_4 = 5.0))}
+  rhs {v:real | (hybrid_goal_13 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T2-2-establish (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] (level,rate):T2-2-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 55 hybrid_goal_14 : {v:bool | (v = ((1.0 <= hybrid_flow_5) && (hybrid_flow_5 <= 9.0)))}
+bind 56 hybrid_pre_1 : {v:real | true}
+bind 57 hybrid_pre_2 : {v:real | true}
+bind 58 hybrid_start_3 : {v:real | true}
+bind 59 hybrid_start_4 : {v:real | true}
+bind 60 hybrid_flow_5 : {v:real | true}
+bind 61 hybrid_flow_6 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;55;56;57;58;59;60;61]
+  lhs {v:real | ((((((((1.0 <= hybrid_pre_1) && (hybrid_pre_1 <= 9.0)) && ((1.0 - hybrid_pre_1) = 0.0)) && ((0.0 - hybrid_pre_2) >= 0.0)) && (hybrid_start_3 = hybrid_pre_1)) && (hybrid_start_4 = 5.0)) && (((((hybrid_start_3 - 9.0) < 0.0) || (((hybrid_start_3 - 9.0) = 0.0) && (hybrid_start_4 < 0.0))) => ((hybrid_flow_5 - 9.0) <= 0.0)) && ((((1.0 - hybrid_start_3) < 0.0) || (((1.0 - hybrid_start_3) = 0.0) && ((0.0 - hybrid_start_4) < 0.0))) => ((1.0 - hybrid_flow_5) <= 0.0)))) && true)}
+  rhs {v:real | (hybrid_goal_14 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  (level,rate):T2-2-bridge (0.08s)[0m
+
+[DEBUG] : [NF:synth LHS] {v:real | ((v = level) && nxt (globally ((v = level))))}
+
+
+[1;36m>>> [CHECKING] tank:ret-alias[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 62 level : {v:real | ((1.0 <= v) && (v <= 9.0))}
+bind 63 rate : {v:real | ((1.0 <= level) && (level <= 9.0))}
+
+constraint:
+  env [0;1;2;3;62;63]
+  lhs {v:real |  (((1.0 <= v) && (v <= 9.0)))}
+  rhs {v:real | ((1.0 <= v) && (v <= 9.0))}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  tank:ret-alias (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] tank:ret-alias[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 64 level : {v:real | ((1.0 <= v) && (v <= 9.0))}
+bind 65 rate : {v:real | ((1.0 <= level) && (level <= 9.0))}
+
+constraint:
+  env [0;1;2;3;64;65]
+  lhs {v:real | ((1.0 <= v) && (v <= 9.0))}
+  rhs {v:real | ((1.0 <= v) && (v <= 9.0))}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  tank:ret-alias (0.02s)[0m
+
+[DEBUG] : Efundecl main
+
+[DEBUG] : # of Arguments: 1
+
+[DEBUG] : skipping main function
+[DEBUG] : [32mProgram is well-typed: all generated fixpoint checks are safe.[0m
