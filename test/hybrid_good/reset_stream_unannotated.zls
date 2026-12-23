@@ -1,0 +1,6 @@
+let hybrid sawtooth () : {r:float | globally (r <= 0.0)} = x where
+  rec der (x : {v:float | globally (v <= 0.0)}) = 1.0
+    init ((-1.0) : {v:float | globally (true)})
+    reset up (x) ->
+      ((let rec c = 0.0 fby (c +. 1.0) in (-. (c *. c)) -. 1.0)
+         : {v:float | globally (true)})

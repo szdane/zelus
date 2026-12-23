@@ -1,0 +1,28 @@
+let brake : {r:float | r = -4.} = -4.
+let k_brake : {r:float | globally (r = 0.125)} = 0.125
+let initial_distance : {r:float | globally (r = 60.)} = 60.
+let initial_speed : {r:float | globally (r = 20.)} = 20.
+let max_speed : {r:float | globally (r = 35.)} = 35.
+let margin : {r:float | globally (r = 1.)} = 1.
+let security_distance : {r:float | r = 20.} = 20.
+let lead_speed : {r:float | globally (r = 25.)} = 25.
+let hybrid exec () =
+  let rec der ((distance, speed, acceleration) : {(d:float) * (s:float) * (a:float) | globally (security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed))}) = (lead_speed -. speed, acceleration, 0.)
+  init ((initial_distance, initial_speed, 4.) : {(d:float) * (s:float) * (a:float) | true})
+  reset up (-. distance +. k_brake *. (speed -. lead_speed) *. (speed -. lead_speed) +. security_distance) ->
+    ((last distance, last speed, brake) : {(d:float) * (s:float) * (a:float) | a = brake && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+    | up (-. speed +. lead_speed) ->
+    ((last distance, last speed, 0.) : {(d:float) * (s:float) * (a:float) | a = 0. && s = lead_speed && security_distance <= d -. k_brake *. (s -. lead_speed) *. (s -. lead_speed)})
+in distance, speed, acceleration, acceleration
+
+let hybrid main () =
+  let rec trigger = (period (0.1))
+ and distance, speed, acceleration, lead_speed = exec ()
+ in present trigger -> (print_float distance;
+ print_string ",";
+ print_float speed;
+ print_string ",";
+ print_float acceleration;
+ print_string ",";
+ print_float lead_speed;
+ print_newline ()) else ()

@@ -144,8 +144,28 @@ let compile modname filename =
     step "Typing done." (Typing.implementation_list info_ff true) impl_list in
   (* Adding verification here *)
   let impl_list =
-    if !verify then step "Verification done" 
-  (Liquidrefinement.implementation_list info_ff) impl_list 
+    if !verify then begin
+      (* Evaluation instrumentation: wall time of the refinement pass only. *)
+      let t0 = Unix.gettimeofday () in
+      let report status =
+        match Sys.getenv_opt "ZELUS_VERIFY_STATS" with
+        | Some path when String.trim path <> "" ->
+            let module S = Liquidrefinement.Stats in
+            let total = Unix.gettimeofday () -. t0 in
+            let oc = open_out_gen [Open_append; Open_creat] 0o644 path in
+            Printf.fprintf oc
+              "{\"file\":%S,\"status\":%S,\"total_ms\":%.3f,\"solver_ms\":%.3f,\"vcgen_ms\":%.3f,\"queries\":%d,\"quiet_queries\":%d,\"quiet_accepted\":%d,\"failed\":%d,\"constraints\":%d,\"darboux_atoms\":%d,\"di_atoms\":%d,\"cut_checks\":%d,\"guarded_segments\":%d}\n"
+              source_name status (1000. *. total) (1000. *. !S.solver_s)
+              (1000. *. (total -. !S.solver_s)) !S.queries !S.quiet_queries
+              !S.quiet_accepted !S.failed !S.constraints !S.darboux_atoms
+              !S.di_atoms !S.cut_checks !S.guarded_segments;
+            close_out oc
+        | _ -> () in
+      match step "Verification done"
+          (Liquidrefinement.implementation_list info_ff) impl_list with
+      | l -> report "verified"; l
+      | exception e -> report "rejected"; raise e
+    end
     else impl_list in
   let impl_list =
     if not !no_causality

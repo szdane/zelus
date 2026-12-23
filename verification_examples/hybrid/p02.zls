@@ -1,0 +1,13 @@
+let kp :{kp:float| globally(kp=1.0)} = 1.0 
+
+let hybrid exec () =
+  let rec der (x : {x:float |globally(x <= 1.0)}) = kp *. (1. -. x)
+    init (0.0 : {v:float | globally (v <= 1.0 && (-. (kp *. (1.0 -. v))) >= (-. kp) *. (1.0 -. v) && 0.0 <= v)})
+    (*Lie inequality: (-. (kp *. (1.0 -. v))) >= (-. kp) *. (1.0 -. v)*)
+in x
+
+
+let hybrid main () = () where
+  rec x = exec ()
+  and trigger = period (0.1)
+  and _ = present trigger -> (print_float x; print_newline ())

@@ -1,0 +1,18 @@
+let kp :{kp:float| globally(kp=1.0)} = 1.0 
+let r : {r:float| globally(r=25.0)} = 25.0
+let c : {c:float| globally(c=0.05)} = 0.05
+let spd0 : {spd0:float| globally(spd0=0.0)} = 0.0
+
+let hybrid exec () =
+  let rec der (spd : {spd:float |globally ((0. <= spd) && (spd <= r))}) = kp *. (r -. spd) -. c *. spd
+    init ((spd0) : {v:float | globally ((0. <= v) && (v <= r) && ((-. (kp +. c) *. (r -. v) +. c *. r) >= -. (kp +. c) *. (r -. v)) 
+    && (-.(kp +. c) *. v +. kp *. r >= -.(kp +. c) *. v))})
+
+  and (error : {error:float|globally(error = r -. spd)}) = r -. spd
+  and (u : {u:float|globally(u = kp *. error)}) = kp *. error
+in spd
+
+let hybrid main () = () where
+  rec x = exec ()
+  and trigger = period (0.1)
+  and _ = present trigger -> (print_float x; print_newline ())

@@ -1,0 +1,7 @@
+(* cannot read the current state *)
+let hybrid bad () = x where
+  rec der (x : {v:float | globally (v <= 0.0)}) = 1.0
+    init ((-1.0) : {v:float | globally (true)})
+    reset up (x) ->
+      ((let rec (xr : {v:float | globally (v < 0.0)}) = (-2.0) fby (xr -. x) in xr)
+         : {v:float | globally (true)})

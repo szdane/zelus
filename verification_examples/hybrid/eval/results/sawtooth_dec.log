@@ -1,0 +1,344 @@
+compiling sawtooth_dec
+ide: IDENT: sawtooth
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: r:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: r
+ext_ident: ide: r
+Desc var
+Simple expression
+Desc const
+Simple expression
+expression: INFIX0: e1 <= e2
+Desc seq expression
+new-syntax type refinement
+ide: IDENT: x
+ext_ident: ide: x
+Desc var
+Simple expression
+ide: IDENT: x
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: v:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: v
+ext_ident: ide: v
+Desc var
+Simple expression
+Desc const
+Simple expression
+expression: INFIX0: e1 <= e2
+Desc seq expression
+new-syntax type refinement
+Desc const
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: v:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc type constraint
+Simple expression
+ide: IDENT: x
+ext_ident: ide: x
+Desc var
+Simple expression
+Desc seq expression
+ide: IDENT: xr
+simple_pattern: ide
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: v:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+ide: IDENT: v
+ext_ident: ide: v
+Desc var
+Simple expression
+Desc const
+Simple expression
+expression: INFIX0: e1 <= e2
+Desc seq expression
+new-syntax type refinement
+simple_pattern: ( p:type_expression )
+Desc const
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: xr
+ext_ident: ide: xr
+Desc var
+Simple expression
+Desc const
+Simple expression
+Desc seq expression
+Simple expression
+ide: IDENT: xr
+ext_ident: ide: xr
+Desc var
+Simple expression
+Desc seq expression
+ide: IDENT: float
+ext_ident: ide: float
+type constr
+label_type: v:type_expression
+ide: IDENT: globally
+ext_ident: ide: globally
+Desc var
+Desc const
+Simple expression
+Desc seq expression
+new-syntax type refinement
+Desc type constraint
+Simple expression
+Kinded refinement function with WHERE
+ide: IDENT: main
+Desc void
+Simple expression
+ide: IDENT: x
+simple_pattern: ide
+ide: IDENT: sawtooth
+ext_ident: ide: sawtooth
+Desc var
+Desc void
+ide: IDENT: trigger
+simple_pattern: ide
+Desc const
+Simple expression
+ide: IDENT: trigger
+ext_ident: ide: trigger
+Desc var
+ide: IDENT: print_float
+ext_ident: ide: print_float
+Desc var
+ide: IDENT: x
+ext_ident: ide: x
+Desc var
+ide: IDENT: print_newline
+ext_ident: ide: print_newline
+Desc var
+Desc void
+Desc seq expression
+Simple expression
+Kinded non-refinement function with WHERE
+[DEBUG] : Efundecl sawtooth
+
+[DEBUG] : # of Arguments: 1
+
+
+
+[1;36m>>> [CHECKING] x:stream-1-base[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 6 hybrid_goal_5 : {v:bool | (v = (-2.0 <= -2.0))}
+bind 7 hybrid_pre_2 : {v:real | true}
+bind 8 hybrid_start_3 : {v:real | true}
+bind 9 hybrid_flow_4 : {v:real | true}
+bind 10 hybrid_stream_1 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;6;7;8;9;10]
+  lhs {v:real | true}
+  rhs {v:real | (hybrid_goal_5 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  x:stream-1-base (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] x:stream-1-step[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 11 hybrid_goal_6 : {v:bool | (v = ((hybrid_stream_1 - 1.0) <= -2.0))}
+bind 12 hybrid_pre_2 : {v:real | true}
+bind 13 hybrid_start_3 : {v:real | true}
+bind 14 hybrid_flow_4 : {v:real | true}
+bind 15 hybrid_stream_1 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;11;12;13;14;15]
+  lhs {v:real | (hybrid_stream_1 <= -2.0)}
+  rhs {v:real | (hybrid_goal_6 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  x:stream-1-step (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] x:T1-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 16 hybrid_goal_7 : {v:bool | (v = ((hybrid_start_3 <= 0.0) && true))}
+bind 17 hybrid_pre_2 : {v:real | true}
+bind 18 hybrid_start_3 : {v:real | true}
+bind 19 hybrid_flow_4 : {v:real | true}
+bind 20 hybrid_stream_1 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;16;17;18;19;20]
+  lhs {v:real | ((true && (hybrid_start_3 = -1.0)) && (hybrid_stream_1 <= -2.0))}
+  rhs {v:real | (hybrid_goal_7 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  x:T1-establish (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] x:T1-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 21 hybrid_goal_8 : {v:bool | (v = (hybrid_flow_4 <= 0.0))}
+bind 22 hybrid_pre_2 : {v:real | true}
+bind 23 hybrid_start_3 : {v:real | true}
+bind 24 hybrid_flow_4 : {v:real | true}
+bind 25 hybrid_stream_1 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;21;22;23;24;25]
+  lhs {v:real | ((((true && (hybrid_start_3 = -1.0)) && (hybrid_stream_1 <= -2.0)) && (((hybrid_start_3 < 0.0) || ((hybrid_start_3 = 0.0) && (1.0 < 0.0))) => (hybrid_flow_4 <= 0.0))) && true)}
+  rhs {v:real | (hybrid_goal_8 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  x:T1-bridge (0.03s)[0m
+
+
+
+[1;36m>>> [CHECKING] x:T2-1-establish[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 26 hybrid_goal_9 : {v:bool | (v = ((hybrid_start_3 <= 0.0) && true))}
+bind 27 hybrid_pre_2 : {v:real | true}
+bind 28 hybrid_start_3 : {v:real | true}
+bind 29 hybrid_flow_4 : {v:real | true}
+bind 30 hybrid_stream_1 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;26;27;28;29;30]
+  lhs {v:real | (((((hybrid_pre_2 <= 0.0) && (hybrid_pre_2 = 0.0)) && (1.0 >= 0.0)) && (hybrid_start_3 = hybrid_stream_1)) && (hybrid_stream_1 <= -2.0))}
+  rhs {v:real | (hybrid_goal_9 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  x:T2-1-establish (0.03s)[0m
+
+
+
+[1;36m>>> [CHECKING] x:T2-1-bridge[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 31 hybrid_goal_10 : {v:bool | (v = (hybrid_flow_4 <= 0.0))}
+bind 32 hybrid_pre_2 : {v:real | true}
+bind 33 hybrid_start_3 : {v:real | true}
+bind 34 hybrid_flow_4 : {v:real | true}
+bind 35 hybrid_stream_1 : {v:real | true}
+
+constraint:
+  env [0;1;2;3;31;32;33;34;35]
+  lhs {v:real | (((((((hybrid_pre_2 <= 0.0) && (hybrid_pre_2 = 0.0)) && (1.0 >= 0.0)) && (hybrid_start_3 = hybrid_stream_1)) && (hybrid_stream_1 <= -2.0)) && (((hybrid_start_3 < 0.0) || ((hybrid_start_3 = 0.0) && (1.0 < 0.0))) => (hybrid_flow_4 <= 0.0))) && true)}
+  rhs {v:real | (hybrid_goal_10 = true)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  x:T2-1-bridge (0.03s)[0m
+
+[DEBUG] : [NF:synth LHS] {v:real | ((v = x) && nxt (globally ((v = x))))}
+
+
+[1;36m>>> [CHECKING] sawtooth:ret-alias[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 36 x : {v:real | (v <= 0.0)}
+
+constraint:
+  env [0;1;2;3;36]
+  lhs {v:real |  ((v <= 0.0))}
+  rhs {v:real | (v <= 0.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  sawtooth:ret-alias (0.02s)[0m
+
+
+
+[1;36m>>> [CHECKING] sawtooth:ret-alias[0m
+bind 0 nxt : {v:func(1, [bool, bool]) | true }
+bind 1 hd  : {v:func(1, [bool, bool]) | true}
+bind 2 globally : {v:func(1, [bool, bool]) | true}
+bind 3 m  : {v:func(1, [bool, bool]) | true}
+bind 37 x : {v:real | (v <= 0.0)}
+
+constraint:
+  env [0;1;2;3;37]
+  lhs {v:real | (v <= 0.0)}
+  rhs {v:real | (v <= 0.0)}
+  id 5 tag []
+
+Liquid-Fixpoint Copyright 2009-25 Regents of the University of California.
+All Rights Reserved.
+
+[1;92mSafe ( 1  constraints checked)
+[0m[1;32m>>> [DONE]  sawtooth:ret-alias (0.02s)[0m
+
+[DEBUG] : Efundecl main
+
+[DEBUG] : # of Arguments: 1
+
+[DEBUG] : skipping main function
+[DEBUG] : [32mProgram is well-typed: all generated fixpoint checks are safe.[0m
